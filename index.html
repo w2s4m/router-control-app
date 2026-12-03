@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0a111f">
+<meta name="application-name" content="لوحة تحكم الراوتر — WESAM TECH">
+<title>لوحة تحكم الراوتر — WESAM TECH</title>
+<style>
+:root{
+  --bg:#0a111f; --bg2:#0d1626; --card:#121e33; --card2:#16233c; --line:#1f2f4d;
+  --txt:#e8eef7; --mut:#8fa3bf; --dim:#5f728f;
+  --teal:#2dd4bf; --amber:#fbbf24; --green:#34d399; --red:#f87171; --blue:#38bdf8;
+  --radius:14px;
+}
+*{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{
+  font-family:"Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
+  background:radial-gradient(1200px 600px at 80% -10%, #12303a 0%, var(--bg) 55%) fixed, var(--bg);
+  color:var(--txt); min-height:100vh; font-size:15px; line-height:1.55;
+}
+button{font-family:inherit; cursor:pointer}
+input{font-family:inherit}
+.ltr{direction:ltr; unicode-bidi:embed; font-variant-numeric:tabular-nums}
+.small{font-size:12.5px; color:var(--mut)}
+.hidden{display:none !important}
+
+/* ---------- connect screen ---------- */
+#connectScreen{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:22px 16px 40px}
+.connect-card{width:100%; max-width:420px; background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid var(--line); border-radius:20px; padding:28px 22px; box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.brand{display:flex; align-items:center; gap:12px; margin-bottom:6px}
+.brand .logo{width:52px; height:52px; border-radius:14px; background:linear-gradient(135deg, var(--teal), #0e7490); display:flex; align-items:center; justify-content:center; flex:0 0 auto}
+.brand .logo svg{width:30px; height:30px}
+.brand h1{font-size:21px; font-weight:800; letter-spacing:.2px}
+.brand .sub{color:var(--amber); font-weight:700; font-size:13px; letter-spacing:2px}
+.connect-card p.lead{color:var(--mut); font-size:13.5px; margin:10px 0 18px}
+.field{margin-bottom:13px}
+.field label{display:block; font-size:13px; color:var(--mut); margin-bottom:5px; font-weight:600}
+.field input{
+  width:100%; background:#0a1424; border:1px solid var(--line); color:var(--txt);
+  border-radius:10px; padding:11px 12px; font-size:15px; outline:none; transition:border-color .15s;
+}
+.field input:focus{border-color:var(--teal)}
+.btn{
+  border:1px solid var(--line); background:var(--card2); color:var(--txt);
+  border-radius:10px; padding:10px 16px; font-size:14.5px; font-weight:700; transition:filter .15s, transform .05s;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:linear-gradient(135deg, #14b8a6, #0e7490); border-color:transparent; color:#fff; width:100%; padding:13px; font-size:16px}
+.btn.demo{width:100%; margin-top:10px; background:transparent; border:1px dashed var(--amber); color:var(--amber)}
+.btn.danger{background:#3a1620; border-color:#5b2130; color:#fda4af}
+.btn.sm{padding:6px 12px; font-size:13px; border-radius:8px}
+.btn:disabled{opacity:.55; cursor:wait}
+.err-box{background:#3a1620; border:1px solid #5b2130; color:#fecdd3; border-radius:10px; padding:10px 12px; font-size:13.5px; margin-top:12px; white-space:pre-wrap}
+.note{margin-top:14px; font-size:12.5px; color:var(--dim); text-align:center}
+
+/* ---------- app frame ---------- */
+header.topbar{
+  position:sticky; top:0; z-index:30; backdrop-filter:blur(10px);
+  background:rgba(10,17,31,.86); border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1060px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:10px}
+.topbar .logo{width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg, var(--teal), #0e7490); display:flex; align-items:center; justify-content:center; flex:0 0 auto}
+.topbar .logo svg{width:22px; height:22px}
+.topbar .tt{flex:1; min-width:0}
+.topbar .tt .name{font-weight:800; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.topbar .tt .meta{font-size:12px; color:var(--mut); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.dot{width:9px; height:9px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); flex:0 0 auto}
+.dot.off{background:var(--red); box-shadow:0 0 8px var(--red)}
+.badge-demo{background:var(--amber); color:#231a02; font-size:11.5px; font-weight:800; border-radius:20px; padding:3px 10px; flex:0 0 auto}
+.icon-btn{background:var(--card2); border:1px solid var(--line); color:var(--mut); width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex:0 0 auto}
+.icon-btn svg{width:19px; height:19px}
+main{max-width:1060px; margin:0 auto; padding:16px 14px 96px}
+.view-title{font-size:19px; font-weight:800; margin:2px 2px 12px; display:flex; align-items:center; gap:8px}
+.view-title .small{font-weight:500}
+
+/* bottom nav */
+nav.bottom{
+  position:fixed; bottom:0; right:0; left:0; z-index:40;
+  background:rgba(13,22,38,.95); backdrop-filter:blur(12px); border-top:1px solid var(--line);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+nav.bottom .row{max-width:1060px; margin:0 auto; display:flex}
+nav.bottom button{
+  flex:1; background:none; border:none; color:var(--dim); padding:9px 2px 8px;
+  display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11.5px; font-weight:700;
+}
+nav.bottom button svg{width:22px; height:22px}
+nav.bottom button.active{color:var(--teal)}
+nav.bottom button{position:relative}
+.upd-dot{position:absolute; top:7px; inset-inline-end:9px; width:9px; height:9px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px var(--amber)}
+
+/* cards & grid */
+.grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px}
+.card{background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid var(--line); border-radius:var(--radius); padding:15px 16px}
+.card h3{font-size:13px; color:var(--mut); font-weight:700; margin-bottom:8px; display:flex; align-items:center; gap:7px}
+.card h3 svg{width:16px; height:16px; color:var(--teal)}
+.big{font-size:26px; font-weight:800; line-height:1.2}
+.mid{font-size:17px; font-weight:700}
+.bar{height:9px; background:#0a1424; border-radius:6px; overflow:hidden; margin-top:9px; border:1px solid var(--line)}
+.bar > i{display:block; height:100%; border-radius:6px; background:linear-gradient(90deg, var(--teal), var(--blue)); transition:width .6s ease}
+.bar.warn > i{background:linear-gradient(90deg, var(--amber), #f97316)}
+.bar.bad > i{background:linear-gradient(90deg, #f97316, var(--red))}
+.kv{display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px dashed rgba(143,163,191,.14); font-size:14px}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--mut)}
+.kv .v{font-weight:600; text-align:left}
+.pill{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; border-radius:20px; padding:2.5px 10px}
+.pill.on{background:rgba(52,211,153,.14); color:var(--green); border:1px solid rgba(52,211,153,.4)}
+.pill.off{background:rgba(248,113,113,.12); color:var(--red); border:1px solid rgba(248,113,113,.4)}
+.pill.warn{background:rgba(251,191,36,.12); color:var(--amber); border:1px solid rgba(251,191,36,.4)}
+.actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:11px}
+canvas.chart{width:100%; height:110px; display:block; margin-top:6px}
+.legend{display:flex; gap:16px; font-size:12.5px; color:var(--mut); margin-top:4px}
+.legend i{width:10px; height:10px; border-radius:3px; display:inline-block; margin-left:5px}
+
+/* tables / lists */
+.tbl{width:100%; border-collapse:collapse; font-size:13.5px}
+.tbl th{color:var(--mut); font-weight:700; text-align:right; padding:8px 8px; border-bottom:1px solid var(--line); font-size:12.5px; white-space:nowrap}
+.tbl td{padding:9px 8px; border-bottom:1px solid rgba(31,47,77,.55); vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.scroll-x{overflow-x:auto}
+.client{display:flex; align-items:center; gap:12px; padding:11px 4px; border-bottom:1px solid rgba(31,47,77,.55)}
+.client:last-child{border-bottom:none}
+.client .avatar{width:42px; height:42px; border-radius:12px; background:#0a1424; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; flex:0 0 auto; color:var(--teal)}
+.client .avatar svg{width:21px; height:21px}
+.client .info{flex:1; min-width:0}
+.client .info .nm{font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.client .info .dt{font-size:12.5px; color:var(--mut)}
+.sig{display:flex; align-items:flex-end; gap:2px; height:16px}
+.sig i{width:4px; background:var(--dim); border-radius:2px; display:block}
+.sig i.f{background:var(--green)}
+.sig i.f.mid{background:var(--amber)}
+
+/* toggle switch */
+.sw{position:relative; width:50px; height:28px; flex:0 0 auto; display:inline-block}
+.sw input{opacity:0; width:0; height:0}
+.sw .tr{position:absolute; inset:0; background:#0a1424; border:1px solid var(--line); border-radius:30px; transition:.2s}
+.sw .tr:before{content:""; position:absolute; width:20px; height:20px; border-radius:50%; background:var(--dim); top:3px; inset-inline-start:4px; transition:.2s}
+.sw input:checked + .tr{background:rgba(45,212,191,.25); border-color:var(--teal)}
+.sw input:checked + .tr:before{transform:translateX(-21px); background:var(--teal)}
+[dir="rtl"] .sw input:checked + .tr:before{transform:translateX(21px)}
+
+/* modal + toast */
+.modal-bg{position:fixed; inset:0; background:rgba(4,8,16,.7); z-index:60; display:flex; align-items:center; justify-content:center; padding:18px}
+.modal{background:var(--card2); border:1px solid var(--line); border-radius:16px; width:100%; max-width:400px; padding:22px}
+.modal h3{font-size:17px; margin-bottom:8px}
+.modal p{color:var(--mut); font-size:14px; margin-bottom:14px}
+.modal .row{display:flex; gap:9px; justify-content:flex-start}
+.modal input{width:100%; background:#0a1424; border:1px solid var(--line); color:var(--txt); border-radius:10px; padding:11px 12px; font-size:15px; margin-bottom:14px; outline:none}
+.modal input:focus{border-color:var(--teal)}
+#toasts{position:fixed; bottom:86px; right:0; left:0; z-index:70; display:flex; flex-direction:column; align-items:center; gap:8px; pointer-events:none; padding:0 14px}
+.toast{background:#12283f; border:1px solid var(--teal); color:var(--txt); border-radius:12px; padding:10px 16px; font-size:14px; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,.5); max-width:520px; text-align:center}
+.toast.err{border-color:var(--red); background:#33161d}
+.spin{width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; display:inline-block; animation:sp 0.7s linear infinite; vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.empty{color:var(--dim); text-align:center; padding:26px 10px; font-size:14px}
+.section-gap{margin-top:14px}
+/* حقول النماذج الإضافية (إصدار 1.1) */
+.field select, .field textarea{
+  width:100%; background:#0a1424; border:1px solid var(--line); color:var(--txt);
+  border-radius:10px; padding:11px 12px; font-size:15px; outline:none; transition:border-color .15s;
+}
+.field select:focus, .field textarea:focus{border-color:var(--teal)}
+.field input[type="file"]{padding:9px 12px; font-size:13.5px}
+.fgrid{display:grid; grid-template-columns:1fr 1fr; gap:0 12px}
+@media(max-width:600px){ .fgrid{grid-template-columns:1fr} }
+.logbox{
+  background:#050a14; border:1px solid var(--line); border-radius:10px; padding:10px 12px;
+  font-family:ui-monospace, Menlo, Consolas, monospace; font-size:11.5px; line-height:1.55;
+  max-height:320px; overflow:auto; white-space:pre-wrap; word-break:break-all;
+  color:#b7c9e2; direction:ltr; text-align:left;
+}
+.danger-zone{border-color:#5b2130; background:linear-gradient(180deg, #2a1219, #1d0d13)}
+.danger-zone h3{color:#fda4af}
+.days{display:flex; gap:6px; flex-wrap:wrap}
+.days label{display:inline-block}
+.days input{display:none}
+.days span{padding:6px 11px; border:1px solid var(--line); border-radius:20px; font-size:12.5px; color:var(--mut); display:inline-block; cursor:pointer; font-weight:700}
+.days input:checked + span{background:rgba(45,212,191,.18); color:var(--teal); border-color:var(--teal)}
+.cli-actions{display:flex; flex-direction:column; gap:6px; flex:0 0 auto}
+.cli-actions .btn{white-space:nowrap}
+.sub-sep{border-top:1px dashed rgba(143,163,191,.16); padding-top:12px; margin-top:12px}
+</style>
+</head>
+<body>
+
+<!-- ================= شاشة الاتصال ================= -->
+<div id="connectScreen">
+  <div class="connect-card">
+    <div class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="#fff"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/></svg>
+      </div>
+      <div>
+        <h1>لوحة تحكم الراوتر</h1>
+        <div class="sub">WESAM TECH</div>
+      </div>
+    </div>
+    <p class="lead">تحكم كامل براوتر OpenWrt من مكان واحد: الحالة، الأجهزة المتصلة، الواي فاي، الشبكة والنظام — عبر واجهة ubus الرسمية.</p>
+    <form id="connectForm" autocomplete="off">
+      <div class="field">
+        <label for="ipInput">عنوان الراوتر (IP)</label>
+        <input id="ipInput" class="ltr" type="text" inputmode="url" placeholder="192.168.1.1" value="192.168.1.1">
+      </div>
+      <div class="field">
+        <label for="userInput">اسم المستخدم</label>
+        <input id="userInput" class="ltr" type="text" placeholder="root" value="root">
+      </div>
+      <div class="field">
+        <label for="passInput">كلمة المرور</label>
+        <input id="passInput" class="ltr" type="password" placeholder="••••••••">
+      </div>
+      <button class="btn primary" id="connectBtn" type="submit">اتصال بالراوتر</button>
+      <button class="btn demo" id="demoBtn" type="button">وضع العرض التجريبي — جرّب بدون راوتر</button>
+      <div id="connectErr" class="err-box hidden"></div>
+    </form>
+    <p class="note">بيانات الدخول تُحفظ على جهازك فقط (localStorage) ولا تغادره أبدًا.<br>لأفضل نتيجة افتح اللوحة من الراوتر نفسه (انسخها إلى ‎/www‎) — راجع ملف README.</p>
+  </div>
+</div>
+
+<!-- ================= التطبيق ================= -->
+<div id="app" class="hidden">
+  <header class="topbar">
+    <div class="topbar-in">
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="#fff"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/></svg>
+      </div>
+      <div class="tt">
+        <div class="name" id="tbName">الراوتر</div>
+        <div class="meta ltr" id="tbMeta">—</div>
+      </div>
+      <span id="demoBadge" class="badge-demo hidden">وضع تجريبي</span>
+      <span class="dot" id="connDot" title="متصل"></span>
+      <button class="icon-btn" id="refreshBtn" title="تحديث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+      </button>
+      <button class="icon-btn" id="logoutBtn" title="قطع الاتصال">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="viewRoot"></main>
+
+  <nav class="bottom">
+    <div class="row" id="navRow">
+      <button data-view="dashboard" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+        الرئيسية
+      </button>
+      <button data-view="clients">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="13" height="10" rx="2"/><path d="M6 20h7"/><rect x="17" y="9" width="5" height="11" rx="1.5"/></svg>
+        الأجهزة
+      </button>
+      <button data-view="wifi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/></svg>
+        الواي فاي
+      </button>
+      <button data-view="network">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>
+        الشبكة
+      </button>
+      <button data-view="system">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
+        النظام
+      </button>
+      <button data-view="updates">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v11"/><path d="M6 9l6 6 6-6"/><path d="M4 21h16"/></svg>
+        التحديثات
+        <span class="upd-dot hidden" id="updDot"></span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toasts"></div>
+
+<script>
+"use strict";
+/* =====================================================================
+   لوحة تحكم راوتر OpenWrt — WESAM TECH
+   طبقة بيانات واحدة (transport.call) بتحقيقتين:
+   - حقيقية: ubus عبر JSON-RPC على ‎/ubus
+   - تجريبية: محاكاة محلية بنفس الواجهة
+   ===================================================================== */
+const $  = (s, r) => (r||document).querySelector(s);
+const $$ = (s, r) => Array.from((r||document).querySelectorAll(s));
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DASH = "—";
+
+function fmtBytes(n){
+  if(n==null || isNaN(n)) return DASH;
+  const u=["B","KB","MB","GB","TB"]; let i=0; n=Number(n);
+  while(n>=1024 && i<u.length-1){ n/=1024; i++; }
+  return (n>=100? n.toFixed(0) : n>=10? n.toFixed(1) : n.toFixed(2))+" "+u[i];
+}
+function fmtRate(bps){ return bps==null||isNaN(bps)? DASH : fmtBytes(bps)+"/s"; }
+function fmtUptime(sec){
+  if(sec==null || isNaN(sec)) return DASH;
+  sec=Math.floor(sec); const d=Math.floor(sec/86400), h=Math.floor(sec%86400/3600), m=Math.floor(sec%3600/60);
+  if(d>0) return d+" يوم و "+h+" ساعة";
+  if(h>0) return h+" ساعة و "+m+" دقيقة";
+  if(m>0) return m+" دقيقة";
+  return sec+" ثانية";
+}
+function fmtLease(sec){
+  if(sec==null) return DASH;
+  if(sec<0 || sec>=4294967295/2) return "دائم";
+  return fmtUptime(sec);
+}
+function toast(msg, isErr){
+  const t=document.createElement("div");
+  t.className="toast"+(isErr?" err":""); t.textContent=msg;
+  $("#toasts").appendChild(t);
+  setTimeout(()=>{ t.style.opacity="0"; t.style.transition="opacity .4s"; setTimeout(()=>t.remove(),420); }, 3600);
+}
+function modal(html){
+  $("#modalRoot").innerHTML = '<div class="modal-bg"><div class="modal">'+html+'</div></div>';
+  $(".modal-bg").addEventListener("click", e=>{ if(e.target.classList.contains("modal-bg")) closeModal(); });
+}
+function closeModal(){ $("#modalRoot").innerHTML=""; }
+function confirmModal(title, text, okLabel, danger){
+  return new Promise(res=>{
+    modal('<h3>'+esc(title)+'</h3><p>'+esc(text)+'</p><div class="row">'+
+      '<button class="btn '+(danger?'danger':'primary')+'" id="mOk" style="width:auto">'+esc(okLabel)+'</button>'+
+      '<button class="btn" id="mCancel">إلغاء</button></div>');
+    $("#mOk").onclick=()=>{ closeModal(); res(true); };
+    $("#mCancel").onclick=()=>{ closeModal(); res(false); };
+  });
+}
+function promptModal(title, text, placeholder){
+  return new Promise(res=>{
+    modal('<h3>'+esc(title)+'</h3><p>'+esc(text)+'</p>'+
+      '<input id="mInput" type="text" class="ltr" placeholder="'+esc(placeholder||"")+'" autocomplete="off">'+
+      '<div class="row"><button class="btn primary" id="mOk" style="width:auto">حفظ</button>'+
+      '<button class="btn" id="mCancel">إلغاء</button></div>');
+    const inp=$("#mInput"); inp.focus();
+    $("#mOk").onclick=()=>{ const v=inp.value; closeModal(); res(v); };
+    $("#mCancel").onclick=()=>{ closeModal(); res(null); };
+  });
+}
+</script>
+
+<script>
+"use strict";
+/* ---------------- إصدار التطبيق والتحديثات ---------------- */
+const APP_VERSION = "1.1.0";
+const UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/w2s4m/router-control-app/main/version.json";
+
+/* ---------------- الحالة العامة ---------------- */
+const S = {
+  mode: null,            // 'real' | 'demo'
+  ip: "", user: "", pass: "",
+  session: "00000000000000000000000000000000",
+  rpcId: 0,
+  view: "dashboard",
+  data: null,            // آخر لقطة بيانات مجمّعة
+  timer: null,
+  trafficHist: [],       // [{rx:rate, tx:rate}]
+  lastWanBytes: null, lastWanTime: 0,
+  refreshing: false,
+  update: null,          // {state:'idle'|'checking'|'uptodate'|'available'|'error', latest, notes, manifest}
+  updBusy: false,
+  updAutoDone: false,
+  cfg: {}, cfgLoading: {},
+  cron: null, cronLoading: false,
+  editing: false,
+  x: { logs: undefined },
+  logTimer: null, logFollow: false,
+};
+
+/* =====================================================================
+   النقل الحقيقي: ubus / JSON-RPC
+   ===================================================================== */
+const ZERO_SESSION = "00000000000000000000000000000000";
+
+/* =====================================================================
+   جسور أصلية (Native Bridges): عند تشغيل اللوحة داخل غلاف أندرويد أو
+   Electron تُنفَّذ الطلبات عبر الجسر الأصلي فلا تنطبق قيود CORS الخاصة
+   بالمتصفح. الأولوية: AndroidBridge ثم electronAPI ثم fetch العادي.
+   (الوضع التجريبي لا يصل إلى هنا أصلًا — يفوز دائمًا في ubusCall.)
+   ===================================================================== */
+const BridgePending = {}; // rpcId -> {res, timer}
+window.__onBridgeResponse = function(id, status, responseText){
+  const p = BridgePending[id];
+  if(!p) return;
+  delete BridgePending[id];
+  clearTimeout(p.timer);
+  p.res({ status: Number(status), text: responseText==null? "" : String(responseText) });
+};
+function androidBridgeRequest(id, url, bodyStr){
+  return new Promise((res, rej)=>{
+    const timer = setTimeout(()=>{
+      delete BridgePending[id];
+      rej(new Error("انتهت مهلة انتظار ردّ التطبيق الأصلي (١٥ ثانية)"));
+    }, 15000);
+    BridgePending[id] = { res, timer };
+    try{ window.AndroidBridge.request(id, url, bodyStr); }
+    catch(e){ clearTimeout(timer); delete BridgePending[id]; rej(e); }
+  });
+}
+/* ينفّذ طلب HTTP واحدًا ويعيد {status, text} عبر القناة المتاحة */
+async function httpPost(url, bodyStr, rpcId){
+  if(window.AndroidBridge && typeof window.AndroidBridge.request === "function"){
+    try{ return await androidBridgeRequest(rpcId, url, bodyStr); }
+    catch(e){ throw new Error("تعذّر الوصول إلى الراوتر عبر التطبيق الأصلي: "+e.message); }
+  }
+  if(window.electronAPI && typeof window.electronAPI.request === "function"){
+    try{
+      const r = await window.electronAPI.request(url, bodyStr);
+      return { status: Number(r && r.status), text: r && r.body!=null? String(r.body) : "" };
+    }catch(e){ throw new Error("تعذّر الوصول إلى الراوتر عبر التطبيق: "+e.message); }
+  }
+  let resp;
+  try{
+    resp = await fetch(url, {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: bodyStr
+    });
+  }catch(e){
+    throw new Error("تعذّر الوصول إلى الراوتر على العنوان "+S.ip+" — تأكد من العنوان ومن أنك على نفس الشبكة. (إذا فتحت اللوحة من ملف محلي فقد يمنع المتصفح الاتصال CORS؛ انسخ اللوحة إلى الراوتر ‎/www‎)");
+  }
+  return { status: resp.status, text: await resp.text() };
+}
+
+async function rpcRaw(session, object, method, params){
+  const url = "http://" + S.ip + "/ubus";
+  const id = ++S.rpcId;
+  const bodyStr = JSON.stringify({jsonrpc:"2.0", id, method:"call",
+    params:[session, object, method, params||{}]});
+  const r = await httpPost(url, bodyStr, id);
+  if(r.status < 200 || r.status >= 300) throw new Error("خطأ HTTP "+r.status+" من الراوتر");
+  let j;
+  try{ j = JSON.parse(r.text); }
+  catch(e){ throw new Error("رد غير صالح (ليس JSON) من الراوتر"); }
+  if(j.error){
+    const err = new Error(j.error.message || ("خطأ JSON-RPC "+j.error.code));
+    err.rpcCode = j.error.code;
+    throw err;
+  }
+  const result = j.result;
+  if(!Array.isArray(result)) throw new Error("رد غير متوقع من ubus");
+  return result; // [status, data]
+}
+async function rpcLogin(){
+  const r = await rpcRaw(ZERO_SESSION, "session", "login", {username:S.user, password:S.pass});
+  if(r[0] !== 0 || !r[1] || !r[1].ubus_rpc_session)
+    throw new Error("فشل تسجيل الدخول — تحقق من اسم المستخدم وكلمة المرور");
+  S.session = r[1].ubus_rpc_session;
+  return true;
+}
+/* استدعاء ubus مع إعادة تسجيل دخول واحدة عند انتهاء الجلسة */
+async function ubusCall(object, method, params){
+  if(S.mode === "demo") return Mock.call(object, method, params);
+  let r = await rpcRaw(S.session, object, method, params);
+  if(r[0] === 6 || r[0] === 10){ // access denied / session expired
+    await rpcLogin();
+    r = await rpcRaw(S.session, object, method, params);
+  }
+  if(r[0] !== 0){
+    const e = new Error("ubus "+object+"."+method+" → status "+r[0]);
+    e.ubusStatus = r[0];
+    throw e;
+  }
+  return r[1];
+}
+/* استدعاء اختياري: يرجع null بدل رمي خطأ (للأشياء غير المتوفرة بكل الراوترات) */
+async function ubusTry(object, method, params){
+  try{ return await ubusCall(object, method, params); }
+  catch(e){ return null; }
+}
+
+/* =====================================================================
+   جمع البيانات وتطبيعها (تعمل بنفس الشكل مع الحقيقي والتجريبي)
+   ===================================================================== */
+async function collect(){
+  const d = { ok:false };
+  const [board, info, ifDump, devStatus] = await Promise.all([
+    ubusTry("system","board",{}),
+    ubusTry("system","info",{}),
+    ubusTry("network.interface","dump",{}),
+    ubusTry("network.device","status",{}),
+  ]);
+  d.board = board; d.info = info;
+  d.interfaces = (ifDump && ifDump.interface) || [];
+  d.devices = devStatus || {};
+  if(board || info || d.interfaces.length) d.ok = true;
+
+  /* --- الواي فاي: إعدادات uci + أجهزة iwinfo + المحطات --- */
+  d.radios = []; d.ssids = []; d.stations = {}; // ifname -> [stations]
+  const wifiCfg = await ubusTry("uci","get",{config:"wireless"});
+  const sections = (wifiCfg && wifiCfg.values) || {};
+  const devList = await ubusTry("iwinfo","devices",{});
+  const ifnames = (devList && devList.devices) || [];
+  const ifaceByIfname = {};
+  for(const name of ifnames){
+    const inf = await ubusTry("iwinfo","info",{device:name});
+    if(inf) ifaceByIfname[name] = inf;
+    const al = await ubusTry("iwinfo","assoclist",{device:name});
+    d.stations[name] = (al && (al.results || al.stations)) || [];
+  }
+  for(const [sec, v] of Object.entries(sections)){
+    if(v[".type"] === "wifi-device"){
+      d.radios.push({ section:sec, type:v.type||"", channel:v.channel||"auto",
+        band:v.band || (v.hwmode||""), htmode:v.htmode||"", disabled: v.disabled==="1" });
+    } else if(v[".type"] === "wifi-iface"){
+      const radio = d.radios.find(r=>r.section===v.device) || null;
+      // مطابقة واجهة iwinfo حسب ترتيب SSID على نفس الراديو أو حسب ifname المحفوظ
+      let ifname = v.ifname || null;
+      if(!ifname){
+        const cands = ifnames.filter(n=>{
+          const inf=ifaceByIfname[n]; return inf && inf.ssid===v.ssid;
+        });
+        ifname = cands[0] || null;
+      }
+      const inf = ifname ? ifaceByIfname[ifname] : null;
+      d.ssids.push({
+        section: sec, device: v.device||"", ssid: v.ssid||"(بدون اسم)",
+        mode: v.mode||"ap", encryption: v.encryption||"none",
+        disabled: v.disabled==="1" || (radio && radio.disabled),
+        radioDisabled: radio ? radio.disabled : false,
+        ifname: ifname,
+        channel: inf? inf.channel : (radio? radio.channel : null),
+        frequency: inf? inf.frequency : null,
+        signal: inf? inf.signal : null, noise: inf? inf.noise : null,
+        bitrate: inf? inf.bitrate : null,
+        stations: ifname ? (d.stations[ifname]||[]).length : 0,
+      });
+    }
+  }
+
+  /* --- عقود DHCP وتلميحات الأسماء (من LuCI إن وُجدت) --- */
+  d.leases = [];
+  const leasesRes = await ubusTry("luci-rpc","getDHCPLeases",{});
+  if(leasesRes){
+    for(const l of (leasesRes.dhcp_leases||[]))
+      d.leases.push({hostname:l.hostname||"", ip:l.ipaddr||"", mac:(l.macaddr||"").toUpperCase(), expires:l.expires, leasetime:l.leasetime});
+    for(const l of (leasesRes.dhcp6_leases||[]))
+      d.leases.push({hostname:l.hostname||"", ip:l.ipaddr||"", mac:(l.macaddr||l.duid||"").toUpperCase(), expires:l.expires, leasetime:l.leasetime});
+  }
+  d.hostHints = {};
+  const hints = await ubusTry("luci-rpc","getHostHints",{});
+  if(hints){
+    const hosts = hints.hosts || hints;
+    for(const [mac, h] of Object.entries(hosts||{})){
+      if(h && typeof h === "object")
+        d.hostHints[mac.toUpperCase()] = h.name || h.hostname || "";
+    }
+  }
+
+  /* --- دمج العملاء: محطات واي فاي + عقود DHCP --- */
+  const byMac = {};
+  const stationIfname = {};
+  for(const [ifn, sts] of Object.entries(d.stations))
+    for(const st of sts){ stationIfname[(st.mac||"").toUpperCase()] = ifn; }
+  const ssidByIfname = {};
+  for(const s of d.ssids) if(s.ifname) ssidByIfname[s.ifname] = s.ssid;
+  for(const l of d.leases){
+    if(!l.mac) continue;
+    byMac[l.mac] = { mac:l.mac, name:l.hostname || d.hostHints[l.mac] || "", ip:l.ip,
+      type: stationIfname[l.mac] ? "wifi" : "wired",
+      ssid: stationIfname[l.mac] ? (ssidByIfname[stationIfname[l.mac]]||"") : "",
+      expires:l.expires, signal:null };
+  }
+  for(const [ifn, sts] of Object.entries(d.stations)){
+    for(const st of sts){
+      const mac=(st.mac||"").toUpperCase(); if(!mac) continue;
+      const c = byMac[mac] || (byMac[mac] = {mac, name:d.hostHints[mac]||"", ip:"", type:"wifi", ssid:ssidByIfname[ifn]||"", expires:null});
+      c.type="wifi"; c.ssid = ssidByIfname[ifn] || c.ssid;
+      c.ifname = ifn;
+      c.signal = st.signal!=null? st.signal : null;
+      c.rxBytes = st.rx && st.rx.bytes; c.txBytes = st.tx && st.tx.bytes;
+      c.rxRate = st.rx && st.rx.rate && st.rx.rate.bitrate;
+      c.txRate = st.tx && st.tx.rate && st.tx.rate.bitrate;
+    }
+  }
+  d.clients = Object.values(byMac).sort((a,b)=> (a.name||a.mac).localeCompare(b.name||b.mac));
+
+  /* --- واجهة WAN --- */
+  d.wan = pickWan(d.interfaces);
+  /* معدلات الترافيك الحية */
+  const now = Date.now();
+  const wanDev = d.wan && (d.wan.l3_device || d.wan.device);
+  const st = wanDev && d.devices[wanDev] && d.devices[wanDev].statistics;
+  if(st && typeof st.rx_bytes === "number"){
+    if(S.lastWanBytes && now > S.lastWanTime){
+      const dt = (now - S.lastWanTime)/1000;
+      S.trafficHist.push({ rx: Math.max(0,(st.rx_bytes - S.lastWanBytes.rx)/dt),
+                            tx: Math.max(0,(st.tx_bytes - S.lastWanBytes.tx)/dt) });
+      if(S.trafficHist.length > 30) S.trafficHist.shift();
+    }
+    S.lastWanBytes = {rx: st.rx_bytes, tx: st.tx_bytes}; S.lastWanTime = now;
+  }
+  d.wanStats = st || null;
+  return d;
+}
+function pickWan(ifaces){
+  const v4 = ifaces.filter(i=> i.interface!=="loopback" && (i["ipv4-address"]||[]).length);
+  let w = v4.find(i=> (i.route||[]).some(r=> r.target==="0.0.0.0" && (r.mask===0 || r.mask==null)));
+  if(!w) w = v4.find(i=> /^wan/.test(i.interface));
+  if(!w) w = v4.find(i=> i.proto==="dhcp" || i.proto==="pppoe" || i.proto==="static");
+  return w || null;
+}
+</script>
+
+<script>
+"use strict";
+/* =====================================================================
+   الوضع التجريبي: محاكاة كاملة بنفس واجهة transport.call
+   ===================================================================== */
+const Mock = (() => {
+  const t0 = Date.now();
+  const baseUptime = 3*86400 + 7*3600 + 42*60;
+  const st = {
+    wanUp: true,
+    wanRx0: 48_213_555_200, wanTx0: 9_412_777_100,
+  };
+  const elapsed = () => (Date.now()-t0)/1000;
+  const wanBytes = () => {
+    const e = elapsed();
+    const rxRate = st.wanUp ? (1_550_000 + 420_000*Math.sin(e/9) + 90_000*Math.sin(e/2.7)) : 0;
+    const txRate = st.wanUp ? (310_000 + 90_000*Math.sin(e/7+2)) : 0;
+    return { rx: Math.floor(st.wanRx0 + rxRate*e), tx: Math.floor(st.wanTx0 + txRate*e), rxRate, txRate };
+  };
+  const clone = o => JSON.parse(JSON.stringify(o));
+  const asListM = v => v==null? [] : (Array.isArray(v)? v.map(String) : [String(v)]);
+  function maskToPrefix(mask){
+    return String(mask||"255.255.255.0").split(".").reduce((a,o)=> a + (((+o)||0).toString(2).split("1").length-1), 0);
+  }
+
+  /* ---------- مخزن uci تجريبي كامل (يُعدَّل فعليًا من الواجهة) ---------- */
+  let mockSeq = 0x31, mockIfSeq = 3;
+  const store = {
+    network: {
+      loopback:{".type":"interface", ".name":"loopback", proto:"static", ipaddr:"127.0.0.1", netmask:"255.0.0.0", device:"lo"},
+      lan:{".type":"interface", ".name":"lan", proto:"static", ipaddr:"192.168.1.1", netmask:"255.255.255.0", device:"br-lan"},
+      wan:{".type":"interface", ".name":"wan", proto:"dhcp", device:"eth0"},
+      wan6:{".type":"interface", ".name":"wan6", proto:"dhcpv6", device:"eth0"},
+    },
+    dhcp: {
+      dnsmasq:{".type":"dnsmasq", ".name":"dnsmasq", domainneeded:"1", localise_queries:"1", rebind_protection:"1"},
+      lan:{".type":"dhcp", ".name":"lan", interface:"lan", start:"100", limit:"150", leasetime:"12h", dhcpv4:"server", dhcp_option:["6,8.8.8.8,1.1.1.1"]},
+      wan:{".type":"dhcp", ".name":"wan", interface:"wan", ignore:"1"},
+      host1:{".type":"host", ".name":"host1", name:"Raspberry-Pi", mac:"B8:27:EB:5E:90:12", ip:"192.168.1.150"},
+    },
+    firewall: {
+      defaults:{".type":"defaults", ".name":"defaults", input:"REJECT", output:"ACCEPT", forward:"REJECT"},
+      zone_lan:{".type":"zone", ".name":"zone_lan", name:"lan", input:"ACCEPT", output:"ACCEPT", forward:"ACCEPT", network:["lan"]},
+      zone_wan:{".type":"zone", ".name":"zone_wan", name:"wan", input:"REJECT", output:"ACCEPT", forward:"DROP", masq:"1", mtu_fix:"1", network:["wan","wan6"]},
+      fwd_lan_wan:{".type":"forwarding", ".name":"fwd_lan_wan", src:"lan", dest:"wan"},
+      redir1:{".type":"redirect", ".name":"redir1", name:"كاميرا المراقبة", target:"DNAT", src:"wan", dest:"lan", proto:"tcp", src_dport:"8080", dest_ip:"192.168.1.161", dest_port:"80"},
+      rule1:{".type":"rule", ".name":"rule1", name:"Allow-Ping", src:"wan", proto:"icmp", target:"ACCEPT"},
+      rule2:{".type":"rule", ".name":"rule2", name:"Block-Telnet", src:"wan", proto:"tcp", dest_port:"23", target:"DROP"},
+    },
+    wireless: {
+      radio0:{".type":"wifi-device", ".name":"radio0", type:"mac80211", channel:"6", hwmode:"11g", band:"2g", htmode:"HT20", country:"PS", txpower:"20", disabled:"0"},
+      radio1:{".type":"wifi-device", ".name":"radio1", type:"mac80211", channel:"44", hwmode:"11a", band:"5g", htmode:"VHT80", country:"PS", txpower:"23", disabled:"0"},
+      wifi0:{".type":"wifi-iface", ".name":"wifi0", device:"radio0", mode:"ap", ssid:"WESAM TECH", encryption:"psk2", key:"demo-pass-24", network:"lan", ifname:"wlan0", macfilter:"disable", disabled:"0"},
+      wifi1:{".type":"wifi-iface", ".name":"wifi1", device:"radio1", mode:"ap", ssid:"WESAM TECH 5G", encryption:"psk2", key:"demo-pass-5g", network:"lan", ifname:"wlan1", macfilter:"disable", disabled:"0"},
+      wifi2:{".type":"wifi-iface", ".name":"wifi2", device:"radio0", mode:"ap", ssid:"WESAM Guests", encryption:"none", network:"lan", ifname:"wlan2", macfilter:"disable", disabled:"1"},
+    },
+    system: {
+      sys:{".type":"system", ".name":"sys", hostname:"WesamRouter", timezone:"EET-2", zonename:"Africa, Gaza"},
+    },
+    sqm: {
+      eth1:{".type":"queue", ".name":"eth1", enabled:"0", interface:"eth0", download:"0", upload:"0", script:"piece_of_cake.qos", linklayer:"none"},
+    },
+    /* qos غير موجود عمدًا في التجريبي: تظهر رسالة «ثبّت qos-scripts» */
+  };
+  function uciErr(msg){ const e = new Error(msg); e.ubusStatus = 4; return e; }
+  function uciOp(method, p){
+    const cfg = store[p.config];
+    if(method === "get"){
+      if(!cfg) throw uciErr("uci: Entry not found");
+      if(!p.section) return { values: clone(cfg) };
+      const sec = cfg[p.section];
+      if(!sec) throw uciErr("uci: Entry not found");
+      if(p.option){
+        if(!(p.option in sec)) throw uciErr("uci: Entry not found");
+        return { value: Array.isArray(sec[p.option])? [...sec[p.option]] : sec[p.option] };
+      }
+      return { values: clone(sec) };
+    }
+    if(method === "set"){
+      if(!cfg || !cfg[p.section]) throw uciErr("uci: Entry not found");
+      Object.assign(cfg[p.section], clone(p.values||{}));
+      return {};
+    }
+    if(method === "add"){
+      if(!cfg) throw uciErr("uci: Entry not found");
+      const name = p.name || ("cfg"+(mockSeq++).toString(16).padStart(6,"0"));
+      cfg[name] = { ".type": p.type, ".name": name, ".anonymous": !p.name, ...clone(p.values||{}) };
+      if(p.config==="wireless" && p.type==="wifi-iface" && !cfg[name].ifname)
+        cfg[name].ifname = "wlan"+(mockIfSeq++);
+      return { section: name };
+    }
+    if(method === "delete"){
+      if(!cfg || !cfg[p.section]) throw uciErr("uci: Entry not found");
+      if(p.option) delete cfg[p.section][p.option]; else delete cfg[p.section];
+      return {};
+    }
+    if(method === "commit" || method === "apply" || method === "changes") return {};
+    throw uciErr("uci: Invalid argument");
+  }
+
+  /* ---------- بيانات لاسلكية مشتقة من مخزن uci ---------- */
+  const stations = {
+    "wlan0": [
+      {mac:"A4:83:E7:11:22:01", signal:-52, rx:{bytes:812_444_000, rate:{bitrate:144400}}, tx:{bytes:98_112_000, rate:{bitrate:144400}}},
+      {mac:"3C:7A:9F:44:10:9B", signal:-67, rx:{bytes:402_991_000, rate:{bitrate:72200}},  tx:{bytes:51_300_000, rate:{bitrate:65000}}},
+      {mac:"F0:99:BF:0A:55:C3", signal:-71, rx:{bytes:96_120_000,  rate:{bitrate:43300}},  tx:{bytes:12_800_000, rate:{bitrate:28900}}},
+    ],
+    "wlan1": [
+      {mac:"8C:3B:AD:77:01:D4", signal:-44, rx:{bytes:2_410_555_000, rate:{bitrate:866700}}, tx:{bytes:301_220_000, rate:{bitrate:866700}}},
+      {mac:"B8:27:EB:5E:90:12", signal:-58, rx:{bytes:655_010_000, rate:{bitrate:433300}},  tx:{bytes:88_400_000,  rate:{bitrate:390000}}},
+    ],
+    "wlan2": [],
+  };
+  const leases = [
+    {hostname:"Galaxy-S24-Ultra", ipaddr:"192.168.1.110", macaddr:"8C:3B:AD:77:01:D4", leasetime: 43100},
+    {hostname:"iPhone-Wesam",     ipaddr:"192.168.1.105", macaddr:"A4:83:E7:11:22:01", leasetime: 40200},
+    {hostname:"HAZEM-Laptop",     ipaddr:"192.168.1.120", macaddr:"3C:7A:9F:44:10:9B", leasetime: 39800},
+    {hostname:"Desktop-PC",       ipaddr:"192.168.1.130", macaddr:"D8:CB:8A:20:FE:77", leasetime: 42500},
+    {hostname:"Smart-TV",         ipaddr:"192.168.1.140", macaddr:"F0:99:BF:0A:55:C3", leasetime: 41000},
+    {hostname:"Raspberry-Pi",     ipaddr:"192.168.1.150", macaddr:"B8:27:EB:5E:90:12", leasetime: 4294967295},
+    {hostname:"",                 ipaddr:"192.168.1.161", macaddr:"5A:6B:7C:8D:9E:AF", leasetime: 21500},
+  ];
+  function wIfaceByIfname(ifname){
+    for(const v of Object.values(store.wireless))
+      if(v[".type"]==="wifi-iface" && v.ifname===ifname) return v;
+    return null;
+  }
+  function wIfaceList(){ return Object.values(store.wireless).filter(v=>v[".type"]==="wifi-iface" && v.ifname); }
+
+  /* ---------- نظام ملفات افتراضي (file object) ---------- */
+  const vfs = {};
+  function vfsSeed(path){
+    if(path === "/etc/crontabs/root" && vfs[path] === undefined)
+      vfs[path] = strToB64("# /etc/crontabs/root — مهام مجدولة\n*/30 * * * * /usr/bin/logger -t wesam heartbeat\n");
+    return vfs[path];
+  }
+
+  const LOG_MSGS = [
+    "dnsmasq-dhcp: DHCPACK(br-lan) 192.168.1.110 8c:3b:ad:77:01:d4 Galaxy-S24-Ultra",
+    "hostapd: wlan1: AP-STA-CONNECTED 8c:3b:ad:77:01:d4",
+    "kernel: br-lan: port 2(wlan0) entered forwarding state",
+    "dnsmasq: query[A] connectivitycheck.gstatic.com from 192.168.1.105",
+    "netifd: Interface 'wan' is now up",
+    "uhttpd: luci: accepted login on / for root from 192.168.1.120",
+    "dropbear: Child connection from 192.168.1.120:51234",
+    "dnsmasq-dhcp: DHCPREQUEST(br-lan) 192.168.1.120 3c:7a:9f:44:10:9b",
+    "hostapd: wlan0: AP-STA-CONNECTED a4:83:e7:11:22:01",
+    "kernel: eth0: link up (1000Mbps/full duplex)",
+    "crond: crond (busybox) started, log level 8",
+    "dnsmasq: using nameserver 8.8.8.8#53",
+    "wesam: heartbeat ok — router online",
+    "hostapd: wlan1: AP-STA-DISCONNECTED f0:99:bf:0a:55:c3",
+    "dnsmasq-dhcp: DHCPACK(br-lan) 192.168.1.140 f0:99:bf:0a:55:c3 Smart-TV",
+  ];
+
+  async function call(object, method, params){
+    params = params || {};
+    await new Promise(r=>setTimeout(r, 60)); // إحساس شبكة خفيف
+    if(object === "session" && method === "login")
+      return {ubus_rpc_session:"demo-session-token", timeout:300};
+    if(object === "system" && method === "board")
+      return { hostname:"WesamRouter", model:"Technicolor TG789vac v2", system:"Broadcom BCM63168",
+        kernel:"5.10.221", board_name:"vant-6", rootfs_type:"squashfs",
+        release:{distribution:"OpenWrt", version:"22.03.5", revision:"r20134-5f15225c1e", target:"bmips/bcm63268", description:"OpenWrt 22.03.5"} };
+    if(object === "system" && method === "info"){
+      const e = elapsed(), loadBase = 0.32 + 0.14*Math.sin(e/25) + 0.05*Math.sin(e/6);
+      return { uptime: Math.floor(baseUptime + e), localtime: Math.floor(Date.now()/1000),
+        load: [Math.round(loadBase*65536), Math.round((loadBase*0.8)*65536), Math.round((loadBase*0.6)*65536)],
+        memory:{ total: 255_852_544, free: 71_303_168, shared: 1_208_320, buffered: 18_432_000, cached: 74_956_800, available: 158_203_904 },
+        root:{ total: 117_440_512, free: 84_934_656, used: 32_505_856, avail: 84_934_656 },
+        swap:{ total: 0, free: 0 } };
+    }
+    if(object === "system" && method === "reboot") return {};
+    if(object === "network.interface" && method === "dump"){
+      const wb = wanBytes();
+      const lanCfg = store.network.lan, wanCfg = store.network.wan;
+      const proto = wanCfg.proto || "dhcp";
+      let wanAddr = [], wanRoute = [], wanDns = ["8.8.8.8","1.1.1.1"];
+      if(st.wanUp){
+        if(proto === "static" && wanCfg.ipaddr){
+          wanAddr = [{address: wanCfg.ipaddr, mask: maskToPrefix(wanCfg.netmask)}];
+          if(wanCfg.gateway) wanRoute = [{target:"0.0.0.0", mask:0, nexthop: wanCfg.gateway, source: wanCfg.ipaddr+"/32"}];
+          wanDns = asListM(wanCfg.dns).length? asListM(wanCfg.dns) : wanDns;
+        }else{
+          wanAddr = [{address:"188.161.44.207", mask:22}];
+          wanRoute = [{target:"0.0.0.0", mask:0, nexthop:"188.161.44.1", source:"188.161.44.207/22"}];
+        }
+      }
+      return { interface: [
+        { interface:"loopback", up:true, pending:false, available:true, autostart:true, proto:"static", uptime: baseUptime, device:"lo", "ipv4-address":[{address:"127.0.0.1", mask:8}] },
+        { interface:"lan", up:true, pending:false, available:true, autostart:true, proto:"static", uptime: baseUptime, device:"br-lan", l3_device:"br-lan",
+          "ipv4-address":[{address: lanCfg.ipaddr||"192.168.1.1", mask: maskToPrefix(lanCfg.netmask)}] },
+        { interface:"wan", up: st.wanUp, pending:false, available:true, autostart:true, proto,
+          uptime: st.wanUp? baseUptime-3200 : 0, device:"eth0", l3_device:"eth0",
+          "ipv4-address": wanAddr, route: wanRoute, dns_server: wanDns, data:{} },
+        { interface:"wan6", up:false, pending:false, available:true, autostart:true, proto:"dhcpv6", uptime:0, device:"eth0", "ipv6-address":[] },
+      ]};
+    }
+    if(object === "network.device" && method === "status"){
+      const wb = wanBytes();
+      const devs = {
+        "eth0":{ up:true, carrier:true, speed:1000, duplex:"full", macaddr:"10:13:31:CC:DF:D2",
+          statistics:{ rx_bytes: wb.rx, tx_bytes: wb.tx, rx_packets: 41_205_300, tx_packets: 22_881_450, rx_errors:0, tx_errors:0 } },
+        "br-lan":{ up:true, carrier:true, macaddr:"10:13:31:CC:DF:D3",
+          statistics:{ rx_bytes: wb.tx + 900_000_000, tx_bytes: wb.rx + 1_200_000_000, rx_packets: 23_100_000, tx_packets: 41_900_000 } },
+      };
+      wIfaceList().forEach((v, i)=>{
+        const radio = store.wireless[v.device] || {};
+        devs[v.ifname] = { up: radio.disabled!=="1", carrier: radio.disabled!=="1",
+          macaddr: "10:13:31:CC:DF:D"+(4+i),
+          statistics:{ rx_bytes: 1_311_555_000*(i+1), tx_bytes: 161_212_000*(i+1) } };
+      });
+      return devs;
+    }
+    if(object.startsWith("network.interface.")){
+      const name = object.slice("network.interface.".length);
+      if(name === "wan" && method === "down") st.wanUp = false;
+      if(name === "wan" && method === "up") st.wanUp = true;
+      return {};
+    }
+    if(object === "network" && method === "reload") return {};
+    if(object === "uci") return uciOp(method, params);
+    if(object === "iwinfo" && method === "devices")
+      return { devices: wIfaceList().map(v=>v.ifname) };
+    if(object === "iwinfo" && method === "info"){
+      const sec = wIfaceByIfname(params.device);
+      if(!sec) return {};
+      const radio = store.wireless[sec.device] || {};
+      const is5 = radio.band === "5g";
+      const ch = parseInt(radio.channel, 10) || (is5? 44 : 6);
+      return { ifname: params.device, ssid: sec.ssid, channel: ch,
+        frequency: ch<=13? 2407+ch*5 : 5000+ch*5,
+        signal: is5? -41 : -38, noise: -95, bitrate: is5? 866700 : 144400, mode: "Master",
+        encryption: sec.encryption==="none"? {enabled:false} : {enabled:true, auth_suites:["PSK2"], ciphers:["CCMP"]} };
+    }
+    if(object === "iwinfo" && method === "assoclist"){
+      const sec = wIfaceByIfname(params.device);
+      const radio = sec? (store.wireless[sec.device]||{}) : {};
+      const off = !sec || radio.disabled==="1" || sec.disabled==="1";
+      const list = (stations[params.device]||[]).map(s => ({
+        mac:s.mac, signal: s.signal + Math.round(2*Math.sin(elapsed()/8 + s.mac.charCodeAt(0))),
+        noise:-95, inactive: 120, rx:{bytes:s.rx.bytes, packets: 0, rate:{bitrate:s.rx.rate.bitrate}},
+        tx:{bytes:s.tx.bytes, packets: 0, rate:{bitrate:s.tx.rate.bitrate}} }));
+      return { results: off? [] : list };
+    }
+    if(object.startsWith("hostapd.")){
+      const ifname = object.slice("hostapd.".length);
+      if(method === "del_client"){
+        const list = stations[ifname] || [];
+        const idx = list.findIndex(s => s.mac.toUpperCase() === String(params.addr||"").toUpperCase());
+        if(idx >= 0) list.splice(idx, 1);
+      }
+      return {};
+    }
+    if(object === "log" && method === "read"){
+      const now = Date.now();
+      const lines = LOG_MSGS.map((m, i)=>({
+        time: now - (LOG_MSGS.length - i) * 47_000 - Math.floor(elapsed()*1000) % 5000,
+        priority: 6, facility: ["daemon","kern","authpriv","user"][i % 4], msg: m }));
+      lines.push({ time: now - 1500, priority: 6, facility: "daemon",
+        msg: "wesam-panel: log read at "+new Date().toLocaleTimeString("en-GB") });
+      const n = Math.min(params.lines || 200, lines.length);
+      return { log: lines.slice(lines.length - n) };
+    }
+    if(object === "file" && method === "read"){
+      const data = vfsSeed(params.path);
+      if(data === undefined){ const e = new Error("file: No such file"); e.ubusStatus = 2; throw e; }
+      return { data };
+    }
+    if(object === "file" && method === "write"){
+      const cur = params.append? (vfs[params.path] || "") : "";
+      vfs[params.path] = cur + (params.data || "");
+      return {};
+    }
+    if(object === "file" && method === "exec"){
+      const args = params.params || [];
+      if(params.command === "/sbin/sysupgrade" && args.includes("-b")){
+        const target = args[args.indexOf("-b")+1] || "/tmp/backup.tar.gz";
+        vfs[target] = strToB64("WESAM TECH — نسخة احتياطية (وضع تجريبي)\nهذه ليست نسخة حقيقية؛ أُنشئت داخل المحاكاة للتجربة.\n\n"+JSON.stringify(store, null, 1));
+      }
+      return { code: 0 };
+    }
+    if(object === "luci-rpc" && method === "getDHCPLeases")
+      return { dhcp_leases: leases.map(l=>({...l})), dhcp6_leases: [] };
+    if(object === "luci-rpc" && method === "getHostHints")
+      return { "D8:CB:8A:20:FE:77": {name:"Desktop-PC"}, "5A:6B:7C:8D:9E:AF": {name:"كاميرا المراقبة"} };
+    throw new Error("demo: ubus "+object+"."+method+" غير مدعوم");
+  }
+  return { call };
+})();
+</script>
+
+<script>
+"use strict";
+/* =====================================================================
+   الإجراءات (تحكم حقيقي عبر ubus / uci)
+   ===================================================================== */
+async function uciWirelessApply(section, values, successMsg){
+  try{
+    await ubusCall("uci","set",{config:"wireless", section, values});
+    await ubusCall("uci","commit",{config:"wireless"});
+    await ubusTry("network","reload",{});
+    toast(successMsg);
+    setTimeout(refresh, 1300);
+  }catch(e){
+    toast("فشل تطبيق التغيير: "+e.message, true);
+    refresh();
+  }
+}
+async function wifiToggle(section, enable, ssid){
+  await uciWirelessApply(section, {disabled: enable? "0":"1"},
+    (enable? "تم تشغيل " : "تم إيقاف ") + ssid);
+}
+async function wifiPassword(section, ssid){
+  const pw = await promptModal("تغيير كلمة مرور الواي فاي",
+    "أدخل كلمة المرور الجديدة لشبكة «"+ssid+"» (٨ أحرف على الأقل). سيُعاد تشغيل الواي فاي لحظيًا.", "كلمة المرور الجديدة");
+  if(pw === null) return;
+  if(pw.length < 8){ toast("كلمة المرور قصيرة — الحد الأدنى ٨ أحرف", true); return; }
+  await uciWirelessApply(section, {key: pw}, "تم تغيير كلمة مرور "+ssid);
+}
+async function ifaceAction(name, action){
+  try{
+    await ubusCall("network.interface."+name, action, {});
+    toast(action==="up" ? ("تم تشغيل واجهة "+name) : ("تم إيقاف واجهة "+name));
+    setTimeout(refresh, 1200);
+  }catch(e){ toast("فشل الإجراء: "+e.message, true); }
+}
+async function wanReconnect(){
+  const ok = await confirmModal("إعادة الاتصال بالإنترنت", "سيتم قطع اتصال WAN وإعادة وصله. سينقطع الإنترنت لبضع ثوانٍ.", "إعادة الاتصال", false);
+  if(!ok) return;
+  try{
+    await ubusCall("network.interface.wan","down",{});
+    await new Promise(r=>setTimeout(r, 800));
+    await ubusCall("network.interface.wan","up",{});
+    toast("جارٍ إعادة الاتصال بالإنترنت…");
+    setTimeout(refresh, 2500);
+  }catch(e){ toast("فشل إعادة الاتصال: "+e.message, true); }
+}
+async function doReboot(){
+  const ok = await confirmModal("إعادة تشغيل الراوتر", "سيتم إعادة تشغيل الراوتر الآن. سينقطع الاتصال لمدة دقيقة تقريبًا ثم يعود.", "إعادة التشغيل", true);
+  if(!ok) return;
+  try{
+    await ubusCall("system","reboot",{});
+    toast(S.mode==="demo" ? "تم إرسال أمر إعادة التشغيل (وضع تجريبي)" : "جارٍ إعادة تشغيل الراوتر… انتظر دقيقة ثم حدّث الصفحة");
+  }catch(e){
+    // عند إعادة تشغيل حقيقية قد ينقطع الرد نفسه — لا نعتبره فشلًا دائمًا
+    toast("تم إرسال أمر إعادة التشغيل — سينقطع الاتصال مؤقتًا");
+  }
+}
+
+/* =====================================================================
+   تحديثات التطبيق نفسه (ليست تحديثات الراوتر)
+   يُجلب بيان صغير version.json من مستودع التطبيق وتُقارن النسخ رقميًا.
+   ===================================================================== */
+function detectPlatform(){
+  if(window.AndroidBridge) return "android";
+  if(window.electronAPI || /Electron/i.test(navigator.userAgent||"")) return "windows";
+  return "web";
+}
+function cmpVersions(a, b){
+  const pa = String(a).split(".").map(x=> parseInt(x,10)||0);
+  const pb = String(b).split(".").map(x=> parseInt(x,10)||0);
+  const n = Math.max(pa.length, pb.length);
+  for(let i=0;i<n;i++){
+    const diff = (pa[i]||0) - (pb[i]||0);
+    if(diff !== 0) return diff;
+  }
+  return 0;
+}
+function updateUpdBadge(){
+  const dot = $("#updDot"); if(!dot) return;
+  dot.classList.toggle("hidden", !(S.update && S.update.state==="available"));
+}
+async function checkUpdates(manual){
+  // الوضع التجريبي: لا شبكة إطلاقًا — محاكاة «على أحدث إصدار»
+  if(S.mode === "demo"){
+    S.update = { state:"uptodate", latest: APP_VERSION };
+    updateUpdBadge();
+    if(S.view==="updates") render();
+    if(manual) toast("أنت على أحدث إصدار (وضع تجريبي)");
+    return;
+  }
+  if(S.updBusy) return;
+  S.updBusy = true;
+  S.update = { state:"checking" };
+  if(S.view==="updates") render();
+  try{
+    const ctrl = ("AbortController" in window)? new AbortController() : null;
+    const to = ctrl? setTimeout(()=>ctrl.abort(), 12000) : null;
+    const resp = await fetch(UPDATE_MANIFEST_URL, { cache:"no-store", signal: ctrl? ctrl.signal : undefined });
+    if(to) clearTimeout(to);
+    if(!resp.ok) throw new Error("HTTP "+resp.status);
+    const m = await resp.json();
+    if(!m || !m.version) throw new Error("بيان تحديث غير صالح");
+    if(cmpVersions(m.version, APP_VERSION) > 0){
+      S.update = { state:"available", latest: String(m.version), notes: m.notes||"", manifest: m };
+      if(manual) toast("يتوفر تحديث جديد: الإصدار "+m.version);
+    }else{
+      S.update = { state:"uptodate", latest: String(m.version) };
+      if(manual) toast("أنت على أحدث إصدار");
+    }
+  }catch(e){
+    // فشل هادئ: خادم التحديثات غير مفعّل بعد أو لا يوجد إنترنت — لا نكسر أي شاشة
+    S.update = { state:"error" };
+    if(manual) toast("تعذّر الاتصال بخادم التحديثات", true);
+  }finally{
+    S.updBusy = false;
+    updateUpdBadge();
+    if(S.view==="updates") render();
+  }
+}
+
+/* =====================================================================
+   العرض
+   ===================================================================== */
+const ICON = {
+  cpu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>',
+  mem:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 11v3M10 11v3M14 11v3M18 11v3M6 21v-4M18 21v-4"/></svg>',
+  disk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>',
+  globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>',
+  wifi:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5a3.5 3.5 0 0 1 0 6.6M17.5 15.4c2 .6 3.5 2 4 4.6"/></svg>',
+  dev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="13" height="10" rx="2"/><path d="M6 20h7"/></svg>',
+  cable:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2v6M15 2v6M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v6"/></svg>',
+};
+function barClass(p){ return p>=90? "bar bad" : p>=70? "bar warn" : "bar"; }
+function pill(on, onTxt, offTxt){ return '<span class="pill '+(on?"on":"off")+'">'+(on?onTxt:offTxt)+'</span>'; }
+function sigBars(dbm){
+  if(dbm==null) return "";
+  const n = dbm>=-55?4 : dbm>=-65?3 : dbm>=-75?2 : 1;
+  let h=""; for(let i=1;i<=4;i++)
+    h += '<i style="height:'+(4+i*3)+'px" class="'+(i<=n? ("f"+(n<=2?" mid":"")) : "")+'"></i>';
+  return '<span class="sig" title="'+dbm+' dBm">'+h+'</span>';
+}
+function loadAvg(v){ return v==null? null : v/65536; }
+
+function render(){
+  const d = S.data;
+  const root = $("#viewRoot");
+  if(d){
+    const b = d.board||{}, rel = b.release||{};
+    $("#tbName").textContent = (b.hostname||"الراوتر") + (b.model? " — "+b.model : "");
+    $("#tbMeta").textContent = (S.mode==="demo"? "demo" : S.ip) + (rel.version? "  •  OpenWrt "+rel.version : "");
+  }
+  if(S.view==="updates"){ root.innerHTML = vUpdates(); bindViewActions(); return; }
+  if(!d) return;
+  if(S.view==="dashboard") root.innerHTML = vDashboard(d);
+  else if(S.view==="clients") root.innerHTML = vClients(d);
+  else if(S.view==="wifi") root.innerHTML = vWifi(d);
+  else if(S.view==="network") root.innerHTML = vNetwork(d);
+  else if(S.view==="system") root.innerHTML = vSystem(d);
+  bindViewActions();
+  if(S.view==="dashboard") drawChart();
+}
+function bindViewActions(){
+  $$("[data-act]").forEach(el=>{
+    el.addEventListener("click", ()=>{
+      const act = el.dataset.act;
+      if(act==="reboot") doReboot();
+      else if(act==="upd-check") checkUpdates(true);
+      else if(act==="upd-open"){ if(el.dataset.url) window.open(el.dataset.url, "_blank"); }
+      else if(act==="upd-web"){
+        try{
+          const u = new URL(location.href);
+          u.searchParams.set("v", el.dataset.ver || APP_VERSION);
+          location.href = u.toString();
+        }catch(_){ location.reload(); }
+      }
+      else if(act==="wan-reconnect") wanReconnect();
+      else if(act==="iface-up") ifaceAction(el.dataset.name, "up");
+      else if(act==="iface-down") ifaceAction(el.dataset.name, "down");
+      else if(act==="wifi-pass") wifiPassword(el.dataset.section, el.dataset.ssid);
+      /* ----- إجراءات الإصدار 1.1 ----- */
+      else if(act==="lan-save") applyLanDhcp();
+      else if(act==="wan-save") applyWan();
+      else if(act==="fw-add-redirect") fwAddRedirect();
+      else if(act==="fw-del-redirect") fwDel(el.dataset.section);
+      else if(act==="fw-add-rule") fwAddRule();
+      else if(act==="fw-del-rule") fwDel(el.dataset.section);
+      else if(act==="host-add") hostAddFromForm();
+      else if(act==="host-del") hostDel(el.dataset.section);
+      else if(act==="cli-reserve") reserveClient(el);
+      else if(act==="cli-kick") kickClient(el.dataset.mac, el.dataset.ifname);
+      else if(act==="cli-block") blockMac(el.dataset.mac, el.dataset.ifname, true);
+      else if(act==="cli-unblock") blockMac(el.dataset.mac, el.dataset.ifname, false);
+      else if(act==="radio-save") radioSave(el.dataset.section);
+      else if(act==="guest-add") guestAdd();
+      else if(act==="wifi-sched-save") wifiSchedSave();
+      else if(act==="reboot-sched-save") rebootSchedSave();
+      else if(act==="log-refresh") loadLogs();
+      else if(act==="backup-create") backupCreate();
+      else if(act==="restore-go") restoreGo();
+      else if(act==="fw-go") fwGo();
+      else if(act==="sqm-save") sqmSave(el.dataset.section);
+      else if(act==="qos-add") qosAdd();
+      else if(act==="qos-del") qosDel(el.dataset.section);
+    });
+  });
+  $$("[data-wifi-toggle]").forEach(el=>{
+    el.addEventListener("change", ()=> wifiToggle(el.dataset.wifiToggle, el.checked, el.dataset.ssid));
+  });
+  $$("[data-chg]").forEach(el=>{
+    el.addEventListener("change", ()=>{
+      const c = el.dataset.chg;
+      if(c==="wan-proto"){
+        const pp = $("#wanPppoe"), ps = $("#wanStatic");
+        if(pp) pp.classList.toggle("hidden", el.value!=="pppoe");
+        if(ps) ps.classList.toggle("hidden", el.value!=="static");
+      }else if(c==="log-follow"){
+        S.logFollow = el.checked;
+        stopLogTimerOnly();
+        if(el.checked){
+          loadLogs();
+          S.logTimer = setInterval(()=>{ if(S.view==="system" && !document.hidden) loadLogs(); }, 3000);
+        }
+      }
+    });
+  });
+  /* حارس التحرير: أثناء تعبئة أي نموذج لا نعيد الرسم بالتحديث التلقائي */
+  $$("#viewRoot input, #viewRoot select, #viewRoot textarea").forEach(el=>{
+    if(el.classList.contains("noedit") || el.hasAttribute("data-wifi-toggle")) return;
+    el.addEventListener("input", ()=>{ S.editing = true; });
+    el.addEventListener("change", ()=>{ S.editing = true; });
+  });
+}
+
+/* ---------- الرئيسية ---------- */
+function vDashboard(d){
+  const b=d.board||{}, rel=b.release||{}, info=d.info||{};
+  const load = info.load? loadAvg(info.load[0]) : null;
+  const loadPct = load==null? 0 : Math.min(100, Math.round(load/2*100));
+  const mem = info.memory||{};
+  const memUsed = (mem.total!=null)? (mem.total - (mem.free||0) - (mem.buffered||0) - (mem.cached||0)) : null;
+  const memPct = mem.total? Math.round(memUsed/mem.total*100) : 0;
+  const root = info.root||{};
+  const rootUsed = (root.total!=null)? root.total-(root.free!=null?root.free:root.avail||0) : null;
+  const rootPct = root.total? Math.round(rootUsed/root.total*100) : 0;
+  const wan = d.wan;
+  const wanIp = wan && (wan["ipv4-address"]||[])[0];
+  const wanGw = wan && (wan.route||[]).find(r=>r.target==="0.0.0.0");
+  const lastHist = S.trafficHist[S.trafficHist.length-1];
+  const totalStations = d.ssids.reduce((a,s)=>a+s.stations,0);
+  let h = '<div class="view-title">الرئيسية <span class="small">— نظرة شاملة على الراوتر</span></div><div class="grid">';
+  // الجهاز
+  h += '<div class="card"><h3>'+ICON.cpu+' الجهاز</h3>'+
+    '<div class="mid">'+esc(b.model||DASH)+'</div>'+
+    '<div class="kv"><span class="k">اسم الجهاز</span><span class="v">'+esc(b.hostname||DASH)+'</span></div>'+
+    '<div class="kv"><span class="k">الإصدار</span><span class="v ltr">OpenWrt '+esc(rel.version||DASH)+'</span></div>'+
+    '<div class="kv"><span class="k">مدة التشغيل</span><span class="v">'+fmtUptime(info.uptime)+'</span></div></div>';
+  // المعالج
+  h += '<div class="card"><h3>'+ICON.cpu+' حمل المعالج</h3>'+
+    '<div class="big ltr">'+(load==null? DASH : load.toFixed(2))+'</div>'+
+    '<div class="'+barClass(loadPct)+'"><i style="width:'+loadPct+'%"></i></div>'+
+    '<div class="kv"><span class="k">متوسط ٥ / ١٥ دقيقة</span><span class="v ltr">'+
+      (info.load? loadAvg(info.load[1]).toFixed(2)+" / "+loadAvg(info.load[2]).toFixed(2) : DASH)+'</span></div></div>';
+  // الذاكرة
+  h += '<div class="card"><h3>'+ICON.mem+' الذاكرة (RAM)</h3>'+
+    '<div class="big ltr">'+(mem.total? memPct+"%" : DASH)+'</div>'+
+    '<div class="'+barClass(memPct)+'"><i style="width:'+memPct+'%"></i></div>'+
+    '<div class="kv"><span class="k">المستخدم / الكلي</span><span class="v ltr">'+fmtBytes(memUsed)+" / "+fmtBytes(mem.total)+'</span></div></div>';
+  // التخزين
+  h += '<div class="card"><h3>'+ICON.disk+' التخزين الداخلي</h3>'+
+    '<div class="big ltr">'+(root.total? rootPct+"%" : DASH)+'</div>'+
+    '<div class="'+barClass(rootPct)+'"><i style="width:'+rootPct+'%"></i></div>'+
+    '<div class="kv"><span class="k">المستخدم / الكلي</span><span class="v ltr">'+fmtBytes(rootUsed)+" / "+fmtBytes(root.total)+'</span></div></div>';
+  // الإنترنت
+  h += '<div class="card"><h3>'+ICON.globe+' الإنترنت (WAN)</h3>'+
+    (wan? '<div style="margin-bottom:6px">'+pill(wan.up,"متصل","غير متصل")+'</div>'+
+      '<div class="kv"><span class="k">العنوان العام</span><span class="v ltr">'+esc(wanIp? wanIp.address : DASH)+'</span></div>'+
+      '<div class="kv"><span class="k">البوابة</span><span class="v ltr">'+esc(wanGw? wanGw.nexthop : DASH)+'</span></div>'+
+      '<div class="kv"><span class="k">البروتوكول</span><span class="v ltr">'+esc(wan.proto||DASH)+'</span></div>'+
+      '<div class="kv"><span class="k">مدة الاتصال</span><span class="v">'+fmtUptime(wan.uptime)+'</span></div>'
+    : '<div class="empty">لا توجد واجهة WAN مقروءة</div>')+
+    '<div class="actions"><button class="btn sm" data-act="wan-reconnect">إعادة الاتصال</button></div></div>';
+  // الترافيك
+  const ws = d.wanStats||{};
+  h += '<div class="card" style="grid-column:span 2; min-width:min(480px,100%)"><h3>'+ICON.globe+' حركة البيانات (WAN)</h3>'+
+    '<div class="grid" style="grid-template-columns:1fr 1fr; gap:8px">'+
+    '<div><div class="small">التنزيل الآن</div><div class="mid ltr" style="color:var(--green)">'+fmtRate(lastHist? lastHist.rx : null)+'</div></div>'+
+    '<div><div class="small">الرفع الآن</div><div class="mid ltr" style="color:var(--amber)">'+fmtRate(lastHist? lastHist.tx : null)+'</div></div>'+
+    '<div><div class="small">إجمالي التنزيل</div><div class="mid ltr">'+fmtBytes(ws.rx_bytes)+'</div></div>'+
+    '<div><div class="small">إجمالي الرفع</div><div class="mid ltr">'+fmtBytes(ws.tx_bytes)+'</div></div></div>'+
+    '<canvas class="chart" id="chart"></canvas>'+
+    '<div class="legend"><span><i style="background:var(--green)"></i>تنزيل</span><span><i style="background:var(--amber)"></i>رفع</span></div></div>';
+  // الواي فاي والأجهزة
+  h += '<div class="card"><h3>'+ICON.wifi+' الواي فاي</h3>';
+  if(d.ssids.length===0) h += '<div class="empty">لا توجد شبكات مقروءة</div>';
+  for(const s of d.ssids)
+    h += '<div class="kv"><span class="k">'+esc(s.ssid)+'</span><span class="v">'+pill(!s.disabled, s.stations+" متصل", "موقوفة")+'</span></div>';
+  h += '<div class="kv"><span class="k">إجمالي المتصلين لاسلكيًا</span><span class="v ltr">'+totalStations+'</span></div></div>';
+  h += '<div class="card"><h3>'+ICON.users+' الأجهزة على الشبكة</h3>'+
+    '<div class="big ltr">'+d.clients.length+'</div>'+
+    '<div class="small">جهاز معروف من عقود DHCP ومحطات الواي فاي</div>'+
+    '<div class="actions"><button class="btn sm danger" data-act="reboot">إعادة تشغيل الراوتر</button></div></div>';
+  h += '</div>';
+  return h;
+}
+function drawChart(){
+  const cv = $("#chart"); if(!cv) return;
+  const dpr = window.devicePixelRatio||1;
+  const W = cv.clientWidth, H = 110;
+  cv.width = W*dpr; cv.height = H*dpr;
+  const ctx = cv.getContext("2d"); ctx.scale(dpr,dpr);
+  ctx.clearRect(0,0,W,H);
+  const hist = S.trafficHist;
+  ctx.strokeStyle = "rgba(143,163,191,.18)"; ctx.lineWidth = 1;
+  for(let i=1;i<4;i++){ ctx.beginPath(); ctx.moveTo(0,H*i/4); ctx.lineTo(W,H*i/4); ctx.stroke(); }
+  if(hist.length < 2){
+    ctx.fillStyle = "#5f728f"; ctx.font = "12px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("جارٍ تجميع بيانات السرعة…", W/2, H/2);
+    return;
+  }
+  const max = Math.max(...hist.map(p=>Math.max(p.rx,p.tx)), 1024) * 1.15;
+  const series = [ ["rx","#34d399"], ["tx","#fbbf24"] ];
+  for(const [key,color] of series){
+    ctx.beginPath();
+    hist.forEach((p,i)=>{
+      const x = i/(29)*W, y = H - (p[key]/max)*(H-12) - 4;
+      i===0? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+    });
+    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
+    ctx.lineTo((hist.length-1)/29*W, H); ctx.lineTo(0,H); ctx.closePath();
+    ctx.fillStyle = color+"22"; ctx.fill();
+  }
+}
+
+/* ---------- الأجهزة المتصلة ---------- */
+function vClients(d){
+  ensureCfg("wireless"); ensureCfg("dhcp");
+  const blocked = blockedMacs(), reserved = reservedMacs();
+  let h = '<div class="view-title">الأجهزة المتصلة <span class="small">— '+d.clients.length+' جهاز</span></div><div class="card">';
+  if(d.clients.length===0) h += '<div class="empty">لا توجد أجهزة معروفة حاليًا</div>';
+  for(const c of d.clients){
+    h += '<div class="client"><div class="avatar">'+(c.type==="wifi"? ICON.wifi : ICON.cable)+'</div>'+
+      '<div class="info"><div class="nm">'+esc(c.name || "جهاز بدون اسم")+'</div>'+
+      '<div class="dt ltr">'+esc(c.ip||DASH)+' • '+esc(c.mac)+'</div>'+
+      '<div class="dt">'+(c.type==="wifi"? ("واي فاي"+(c.ssid? " — "+esc(c.ssid):"")) : "سلكي (LAN)")+
+      (c.expires!=null? " • ينتهي العقد بعد "+fmtLease(Math.max(0, c.expires - Math.floor(Date.now()/1000))) : "")+'</div></div>'+
+      (c.type==="wifi" && c.signal!=null? '<div style="text-align:center">'+sigBars(c.signal)+'<div class="dt ltr" style="font-size:11.5px;color:var(--mut)">'+c.signal+' dBm</div></div>' : "")+
+      '<div class="cli-actions">'+
+        (blocked.has(c.mac)? '<span class="pill off">محظور</span>' : "")+
+        (c.type==="wifi"? '<button class="btn sm" data-act="cli-kick" data-ifname="'+esc(c.ifname||"")+'" data-mac="'+esc(c.mac)+'">طرد</button>' : "")+
+        (blocked.has(c.mac)
+          ? '<button class="btn sm" data-act="cli-unblock" data-ifname="'+esc(c.ifname||"")+'" data-mac="'+esc(c.mac)+'">فك الحظر</button>'
+          : (c.type==="wifi"? '<button class="btn sm danger" data-act="cli-block" data-ifname="'+esc(c.ifname||"")+'" data-mac="'+esc(c.mac)+'">حظر</button>' : ""))+
+        (reserved.has(c.mac)? "" : '<button class="btn sm" data-act="cli-reserve" data-mac="'+esc(c.mac)+'" data-ip="'+esc(c.ip||"")+'" data-name="'+esc(c.name||"")+'">حجز IP</button>')+
+      '</div></div>';
+  }
+  h += '</div><p class="small" style="margin-top:10px">تُدمج القائمة من عقود DHCP ومن محطات الواي فاي المتصلة فعليًا؛ الجهاز السلكي بدون عقد DHCP قد لا يظهر.</p>';
+  h += secHosts();
+  return h;
+}
+
+/* ---------- الواي فاي ---------- */
+function vWifi(d){
+  let h = '<div class="view-title">الواي فاي <span class="small">— الشبكات والراديوهات</span></div>';
+  if(d.ssids.length===0) h += '<div class="card"><div class="empty">لا توجد إعدادات واي فاي مقروءة من الراوتر</div></div>';
+  for(const s of d.ssids){
+    const band = s.frequency? (s.frequency>=5000? "5GHz" : "2.4GHz") : (s.channel && s.channel>14? "5GHz":"2.4GHz");
+    h += '<div class="card section-gap"><div style="display:flex; align-items:center; gap:10px">'+
+      '<div style="flex:1; min-width:0"><div class="mid" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis">'+esc(s.ssid)+'</div>'+
+      '<div class="small">'+band+' • قناة <span class="ltr">'+esc(s.channel!=null? s.channel : DASH)+'</span> • '+
+      (s.encryption==="none"? "مفتوحة بدون تشفير" : "تشفير "+esc(s.encryption.toUpperCase()))+'</div></div>'+
+      '<label class="sw"><input type="checkbox" data-wifi-toggle="'+esc(s.section)+'" data-ssid="'+esc(s.ssid)+'" '+(!s.disabled?"checked":"")+'><span class="tr"></span></label></div>'+
+      '<div class="kv"><span class="k">الحالة</span><span class="v">'+pill(!s.disabled,"تعمل","موقوفة")+'</span></div>'+
+      '<div class="kv"><span class="k">الأجهزة المتصلة بها</span><span class="v ltr">'+s.stations+'</span></div>'+
+      '<div class="kv"><span class="k">قوة إشارة الراوتر</span><span class="v ltr">'+(s.signal!=null? s.signal+" dBm" : DASH)+'</span></div>'+
+      '<div class="kv"><span class="k">الوضع</span><span class="v ltr">'+esc(s.mode||DASH)+'</span></div>'+
+      (s.encryption!=="none"? '<div class="actions"><button class="btn sm" data-act="wifi-pass" data-section="'+esc(s.section)+'" data-ssid="'+esc(s.ssid)+'">تغيير كلمة المرور</button></div>' : "")+
+      '</div>';
+  }
+  for(const r of d.radios){
+    h += '<div class="card section-gap"><h3>'+ICON.wifi+' راديو <span class="ltr">'+esc(r.section)+'</span></h3>'+
+      '<div class="kv"><span class="k">النطاق</span><span class="v ltr">'+esc(r.band||DASH)+'</span></div>'+
+      '<div class="kv"><span class="k">القناة المضبوطة</span><span class="v ltr">'+esc(r.channel)+'</span></div>'+
+      '<div class="kv"><span class="k">وضع القناة</span><span class="v ltr">'+esc(r.htmode||DASH)+'</span></div>'+
+      '<div class="kv"><span class="k">الحالة</span><span class="v">'+pill(!r.disabled,"يعمل","موقوف")+'</span></div></div>';
+  }
+  h += '<p class="small" style="margin-top:10px">التشغيل/الإيقاف وتغيير كلمة المرور يُكتبان فعليًا إلى إعدادات الراوتر (uci) مع تفعيل فوري.</p>';
+  h += secWifiAdv(d) + secGuest(d) + secWifiSched();
+  return h;
+}
+
+/* ---------- الشبكة ---------- */
+function vNetwork(d){
+  let h = '<div class="view-title">الشبكة <span class="small">— الواجهات</span></div><div class="card"><div class="scroll-x"><table class="tbl">'+
+    '<tr><th>الواجهة</th><th>الحالة</th><th>البروتوكول</th><th>العنوان</th><th>الجهاز</th><th>مدة التشغيل</th><th>استقبال</th><th>إرسال</th><th></th></tr>';
+  for(const i of d.interfaces){
+    const dev = i.l3_device || i.device || "";
+    const st = d.devices[dev] && d.devices[dev].statistics;
+    const ips = [...(i["ipv4-address"]||[]).map(a=>a.address+"/"+a.mask),
+                   ...(i["ipv6-address"]||[]).map(a=>a.address+"/"+a.mask)];
+    h += '<tr><td><b>'+esc(i.interface)+'</b></td>'+
+      '<td>'+pill(!!i.up,"تعمل","متوقفة")+'</td>'+
+      '<td class="ltr">'+esc(i.proto||DASH)+'</td>'+
+      '<td class="ltr">'+(ips.length? esc(ips.join(" ")) : DASH)+'</td>'+
+      '<td class="ltr">'+esc(dev||DASH)+'</td>'+
+      '<td>'+(i.up? fmtUptime(i.uptime) : DASH)+'</td>'+
+      '<td class="ltr">'+(st? fmtBytes(st.rx_bytes) : DASH)+'</td>'+
+      '<td class="ltr">'+(st? fmtBytes(st.tx_bytes) : DASH)+'</td>'+
+      '<td>'+(i.interface!=="loopback"? (i.up
+        ? '<button class="btn sm" data-act="iface-down" data-name="'+esc(i.interface)+'">إيقاف</button>'
+        : '<button class="btn sm" data-act="iface-up" data-name="'+esc(i.interface)+'">تشغيل</button>') : "")+'</td></tr>';
+  }
+  h += '</table></div></div>'+
+    '<p class="small" style="margin-top:10px">إيقاف واجهة LAN أو الواجهة التي تتصل منها قد يقطع وصولك للوحة — استخدم الإيقاف بحذر.</p>';
+  h += secLanDhcp() + secWanCfg() + secPortFwd() + secFwRules();
+  return h;
+}
+
+/* ---------- النظام ---------- */
+function vSystem(d){
+  const b=d.board||{}, rel=b.release||{}, info=d.info||{};
+  const mem=info.memory||{}, root=info.root||{};
+  let h = '<div class="view-title">النظام</div><div class="card"><h3>'+ICON.cpu+' معلومات الجهاز</h3>';
+  const rows = [
+    ["اسم الجهاز", b.hostname], ["الطراز", b.model], ["المعالج / النظام", b.system],
+    ["رقم اللوحة", b.board_name], ["النواة", b.kernel],
+    ["التوزيعة", rel.description || (rel.distribution? rel.distribution+" "+(rel.version||"") : null)],
+    ["الإصدار", rel.version], ["الهدف (Target)", rel.target], ["المراجعة", rel.revision],
+    ["مدة التشغيل", fmtUptime(info.uptime)],
+    ["الذاكرة الكلية", mem.total? fmtBytes(mem.total) : null],
+    ["التخزين الكلي", root.total? fmtBytes(root.total) : null],
+    ["عدد العمليات", null],
+  ];
+  for(const [k,v] of rows)
+    h += '<div class="kv"><span class="k">'+esc(k)+'</span><span class="v ltr" style="text-align:left">'+esc(v==null||v===""? DASH : v)+'</span></div>';
+  h += '<div class="actions"><button class="btn danger" data-act="reboot">إعادة تشغيل الراوتر</button></div>'+
+    '<p class="small" style="margin-top:8px">إعادة التشغيل تتم عبر أمر النظام الرسمي في ubus. عدد العمليات لا توفّره واجهة ubus القياسية فيُعرض «—».</p></div>';
+  h += '<div class="card section-gap"><h3>'+ICON.globe+' الاتصال الحالي</h3>'+
+    '<div class="kv"><span class="k">الوضع</span><span class="v">'+(S.mode==="demo"? "عرض تجريبي (بيانات محاكاة)" : "متصل بالراوتر")+'</span></div>'+
+    '<div class="kv"><span class="k">العنوان</span><span class="v ltr">'+esc(S.mode==="demo"? "demo" : S.ip)+'</span></div>'+
+    '<div class="kv"><span class="k">المستخدم</span><span class="v ltr">'+esc(S.mode==="demo"? "demo" : S.user)+'</span></div></div>';
+  h += '<div class="card section-gap"><h3>'+ICON.globe+' التطبيق</h3>'+
+    '<div class="kv"><span class="k">إصدار التطبيق</span><span class="v ltr">v'+APP_VERSION+'</span></div>'+
+    '<div class="kv"><span class="k">التحديثات</span><span class="v">من قسم «التحديثات» بالأسفل</span></div></div>';
+  h += secLogs() + secSchedReboot() + secBackup() + secQos();
+  return h;
+}
+
+/* ---------- التحديثات ---------- */
+function vUpdates(){
+  const u = S.update || { state:"idle" };
+  const plat = detectPlatform();
+  const platName = plat==="android"? "أندرويد (تطبيق)" : plat==="windows"? "ويندوز (تطبيق)" : "نسخة الويب / آيفون";
+  let status = "";
+  if(u.state==="checking"){
+    status = '<div class="empty"><span class="spin"></span> جارٍ فحص التحديثات…</div>';
+  }else if(u.state==="uptodate"){
+    status = '<div class="kv"><span class="k">الحالة</span><span class="v" style="color:var(--green)">أنت على أحدث إصدار</span></div>';
+  }else if(u.state==="error"){
+    status = '<div class="err-box">تعذّر الاتصال بخادم التحديثات — ربما لم يُفعَّل بعد، أو لا يوجد اتصال بالإنترنت. لا مشكلة: بقية اللوحة تعمل كالمعتاد، وجرّب الفحص لاحقًا.</div>';
+  }else if(u.state==="available"){
+    const m = u.manifest || {};
+    let btn;
+    if(plat==="android" && m.apk)
+      btn = '<button class="btn primary" data-act="upd-open" data-url="'+esc(m.apk)+'">تنزيل تحديث أندرويد (APK)</button>';
+    else if(plat==="windows" && m.exe)
+      btn = '<button class="btn primary" data-act="upd-open" data-url="'+esc(m.exe)+'">تنزيل تحديث ويندوز (EXE)</button>';
+    else
+      btn = '<button class="btn primary" data-act="upd-web" data-ver="'+esc(u.latest)+'">تحديث نسخة الويب</button>';
+    status = '<div style="background:rgba(251,191,36,.09); border:1px solid rgba(251,191,36,.45); border-radius:12px; padding:13px 14px; margin-top:10px">'+
+      '<div class="mid" style="color:var(--amber)">يتوفر إصدار جديد: <span class="ltr">v'+esc(u.latest)+'</span></div>'+
+      (u.notes? '<p class="small" style="white-space:pre-wrap; margin-top:6px; color:var(--txt)">'+esc(u.notes)+'</p>' : "")+
+      '<div class="actions">'+btn+'</div></div>';
+  }else{
+    status = '<div class="kv"><span class="k">الحالة</span><span class="v">لم يتم الفحص بعد</span></div>';
+  }
+  return '<div class="view-title">التحديثات <span class="small">— تحديثات التطبيق نفسه</span></div>'+
+    '<div class="card"><h3>'+ICON.globe+' إصدار التطبيق</h3>'+
+    '<div class="kv"><span class="k">الإصدار الحالي</span><span class="v ltr">v'+APP_VERSION+'</span></div>'+
+    '<div class="kv"><span class="k">المنصة</span><span class="v">'+platName+'</span></div>'+
+    status+
+    '<div class="actions"><button class="btn" data-act="upd-check">فحص التحديثات</button></div>'+
+    '<p class="small" style="margin-top:8px">يُفحص وجود تحديث تلقائيًا مرة عند فتح التطبيق، وتظهر نقطة تنبيه على هذا القسم عند توفر إصدار أحدث. على أندرويد وويندوز يفتح التحديث رابط التنزيل الرسمي، وعلى نسخة الويب تُعاد تحميل الصفحة بأحدث نسخة.</p></div>';
+}
+
+/* =====================================================================
+   الاتصال والتحديث التلقائي
+   ===================================================================== */
+async function refresh(manual){
+  if(S.refreshing || !S.mode) return;
+  S.refreshing = true;
+  try{
+    const d = await collect();
+    S.data = d;
+    $("#connDot").classList.remove("off");
+    if(!S.editing && !$("#modalRoot").innerHTML) render();
+  }catch(e){
+    $("#connDot").classList.add("off");
+    if(manual) toast("فشل التحديث: "+e.message, true);
+    if(!S.data) $("#viewRoot").innerHTML = '<div class="card"><div class="empty">تعذّر قراءة بيانات الراوتر.<br>'+esc(e.message)+'</div></div>';
+  }finally{ S.refreshing = false; }
+}
+function startApp(){
+  $("#connectScreen").classList.add("hidden");
+  $("#app").classList.remove("hidden");
+  $("#demoBadge").classList.toggle("hidden", S.mode!=="demo");
+  if(!S.updAutoDone){ S.updAutoDone = true; checkUpdates(false); }
+  refresh(true);
+  clearInterval(S.timer);
+  S.timer = setInterval(()=>{ if(!document.hidden) refresh(false); }, 5000);
+  document.addEventListener("visibilitychange", ()=>{ if(!document.hidden) refresh(false); });
+}
+function stopApp(){
+  clearInterval(S.timer); S.timer=null; S.mode=null; S.data=null;
+  S.session = ZERO_SESSION; S.trafficHist = []; S.lastWanBytes = null;
+  $("#app").classList.add("hidden");
+  $("#connectScreen").classList.remove("hidden");
+}
+function saveCreds(){
+  try{ localStorage.setItem("wesam_router_creds", JSON.stringify({ip:S.ip, user:S.user, pass:S.pass})); }catch(e){}
+}
+function loadCreds(){
+  try{
+    const c = JSON.parse(localStorage.getItem("wesam_router_creds")||"null");
+    if(c){ $("#ipInput").value = c.ip||"192.168.1.1"; $("#userInput").value = c.user||"root"; $("#passInput").value = c.pass||""; }
+  }catch(e){}
+}
+$("#connectForm").addEventListener("submit", async (e)=>{
+  e.preventDefault();
+  const btn = $("#connectBtn"), err = $("#connectErr");
+  err.classList.add("hidden");
+  S.ip = $("#ipInput").value.trim().replace(/^https?:\/\//,"").replace(/\/.*$/,"");
+  S.user = $("#userInput").value.trim() || "root";
+  S.pass = $("#passInput").value;
+  if(!S.ip){ err.textContent = "أدخل عنوان الراوتر"; err.classList.remove("hidden"); return; }
+  btn.disabled = true; btn.innerHTML = '<span class="spin"></span> جارٍ الاتصال…';
+  try{
+    S.mode = "real";
+    await rpcLogin();
+    saveCreds();
+    startApp();
+    toast("تم الاتصال بالراوتر بنجاح");
+  }catch(ex){
+    S.mode = null;
+    err.textContent = ex.message;
+    err.classList.remove("hidden");
+  }finally{
+    btn.disabled = false; btn.textContent = "اتصال بالراوتر";
+  }
+});
+$("#demoBtn").addEventListener("click", ()=>{
+  S.mode = "demo"; S.ip = "demo"; S.user = "demo"; S.pass = "";
+  startApp();
+  toast("أنت في وضع العرض التجريبي — كل البيانات محاكاة");
+});
+$("#logoutBtn").addEventListener("click", stopApp);
+$("#refreshBtn").addEventListener("click", ()=> refresh(true));
+$("#navRow").addEventListener("click", (e)=>{
+  const btn = e.target.closest("button[data-view]"); if(!btn) return;
+  S.view = btn.dataset.view;
+  S.editing = false;
+  stopLogFollow();
+  $$("#navRow button").forEach(x=> x.classList.toggle("active", x===btn));
+  render();
+});
+loadCreds();
+</script>
+<script>
+"use strict";
+/* =====================================================================
+   إضافات الإصدار 1.1.0 — تحكّم موسّع:
+   LAN/DHCP • WAN • جدار ناري • تحكم بالأجهزة • واي فاي متقدم وجدولة
+   سجل النظام • إعادة تشغيل مجدولة • نسخ احتياطي/استعادة/ترقية • QoS
+   كل قسم يتدهور بهدوء إلى «غير متاح على هذا الراوتر» عند غياب الكائن
+   أو الصلاحية على الراوتر، ولا يكسر بقية اللوحة أبدًا.
+   ===================================================================== */
+const CRON_PATH = "/etc/crontabs/root";
+const MARK_WIFI_OFF = "wesam-wifi-off";
+const MARK_WIFI_ON  = "wesam-wifi-on";
+const MARK_REBOOT   = "wesam-reboot";
+
+/* ---------------- أدوات base64 (للكائن file) ---------------- */
+function bytesToB64(bytes){
+  let bin = ""; const CH = 0x8000;
+  for(let i=0; i<bytes.length; i+=CH)
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i+CH));
+  return btoa(bin);
+}
+function b64ToBytes(b64){
+  const bin = atob(String(b64||"").replace(/\s+/g, ""));
+  const out = new Uint8Array(bin.length);
+  for(let i=0; i<bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+function strToB64(s){ return bytesToB64(new TextEncoder().encode(s)); }
+function b64ToStr(b64){ return new TextDecoder().decode(b64ToBytes(b64)); }
+
+/* ---------------- أدوات uci والنماذج ---------------- */
+function ensureCfg(name){
+  if(S.cfg[name] !== undefined || S.cfgLoading[name]) return;
+  S.cfgLoading[name] = true;
+  ubusTry("uci","get",{config:name}).then(v=>{
+    S.cfg[name] = v? (v.values||{}) : null;
+    S.cfgLoading[name] = false;
+    render();
+  });
+}
+function invalidateCfg(){ for(const n of arguments) delete S.cfg[n]; }
+async function reloadNetwork(){ await ubusTry("network","reload",{}); }
+async function reloadFirewall(){
+  const r = await ubusTry("uci","apply",{config:"firewall"});
+  if(r == null) await ubusTry("file","exec",{command:"/etc/init.d/firewall", params:["reload"]});
+}
+function asList(v){ if(v==null) return []; return Array.isArray(v)? v.map(String) : [String(v)]; }
+function cardWrap(title, icon, inner){
+  return '<div class="card section-gap"><h3>'+icon+' '+esc(title)+'</h3>'+inner+'</div>';
+}
+function secLoading(){ return '<div class="empty">جارٍ تحميل الإعدادات…</div>'; }
+function secNA(msg){ return '<div class="empty">غير متاح على هذا الراوتر'+(msg? " — "+esc(msg) : "")+'</div>'; }
+function fld(id, label, val, opts){
+  opts = opts || {};
+  return '<div class="field"><label for="'+id+'">'+esc(label)+'</label>'+
+    '<input id="'+id+'" class="ltr" type="'+(opts.type||"text")+'" value="'+esc(val==null?"":val)+'"'+
+    (opts.ph? ' placeholder="'+esc(opts.ph)+'"' : "")+' autocomplete="off" dir="ltr"></div>';
+}
+function fldSel(id, label, options, cur, chg){
+  return '<div class="field"><label for="'+id+'">'+esc(label)+'</label>'+
+    '<select id="'+id+'"'+(chg? ' data-chg="'+chg+'"' : "")+'>'+
+    options.map(([v,l])=> '<option value="'+esc(v)+'"'+(String(v)===String(cur)? " selected":"")+'>'+esc(l)+'</option>').join("")+
+    '</select></div>';
+}
+function fldSwitch(id, label, on){
+  return '<div class="field"><label>'+esc(label)+'</label>'+
+    '<label class="sw"><input type="checkbox" id="'+id+'"'+(on? " checked":"")+'><span class="tr"></span></label></div>';
+}
+function saveRow(act, label){
+  return '<div class="actions"><button class="btn primary" style="width:auto" data-act="'+act+'">'+esc(label)+'</button></div>';
+}
+function val(id){ const el = document.getElementById(id); return el? el.value.trim() : ""; }
+function chk(id){ const el = document.getElementById(id); return !!(el && el.checked); }
+function pad2(x){ return String(x).padStart(2, "0"); }
+function formModal(title, fields, okLabel){
+  return new Promise(res=>{
+    const inputs = fields.map(f=>
+      '<div class="field"><label>'+esc(f.label)+'</label>'+
+      '<input id="mf-'+f.id+'" class="'+(f.ltr? "ltr":"")+'" type="text" value="'+esc(f.val||"")+'" placeholder="'+esc(f.ph||"")+'" autocomplete="off"></div>'
+    ).join("");
+    modal('<h3>'+esc(title)+'</h3>'+inputs+
+      '<div class="row"><button class="btn primary" id="mOk" style="width:auto">'+esc(okLabel||"حفظ")+'</button>'+
+      '<button class="btn" id="mCancel">إلغاء</button></div>');
+    $("#mOk").onclick = ()=>{ const out = {}; for(const f of fields) out[f.id] = $("#mf-"+f.id).value.trim(); closeModal(); res(out); };
+    $("#mCancel").onclick = ()=>{ closeModal(); res(null); };
+  });
+}
+
+/* =====================================================================
+   الشبكة: LAN وDHCP
+   ===================================================================== */
+function secLanDhcp(){
+  ensureCfg("network"); ensureCfg("dhcp");
+  const net = S.cfg.network, dh = S.cfg.dhcp;
+  let inner;
+  if(net===undefined || dh===undefined) inner = secLoading();
+  else if(!net || !dh || !net.lan) inner = secNA("تعذّرت قراءة إعدادات الشبكة/DHCP");
+  else{
+    const lan = net.lan, dhl = dh.lan || {};
+    const dnsOpt = asList(dhl.dhcp_option).find(o=> /^6,/.test(o));
+    const dns = dnsOpt? dnsOpt.slice(2).split(",").join(", ") : "";
+    inner =
+      '<div class="fgrid">'+
+        fld("f-lan-ip", "عنوان الراوتر (LAN IP)", lan.ipaddr || "192.168.1.1")+
+        fld("f-lan-mask", "قناع الشبكة", lan.netmask || "255.255.255.0")+
+      '</div>'+
+      fldSwitch("f-dhcp-on", "خادم DHCP على الشبكة المحلية", dhl.ignore!=="1")+
+      '<div class="fgrid">'+
+        fld("f-dhcp-start", "بداية نطاق العناوين (Start)", dhl.start || "100", {type:"number"})+
+        fld("f-dhcp-limit", "عدد العناوين (Limit)", dhl.limit || "150", {type:"number"})+
+      '</div>'+
+      fldSel("f-dhcp-lease", "مدة عقد DHCP", [["1h","ساعة"],["6h","٦ ساعات"],["12h","١٢ ساعة"],["24h","يوم"],["7d","أسبوع"],["infinite","دائم"]], dhl.leasetime || "12h")+
+      fld("f-dns", "خوادم DNS تُوزَّع على الأجهزة (اختياري)", dns, {ph:"8.8.8.8, 1.1.1.1"})+
+      '<p class="small">تغيير عنوان الراوتر ينقل هذه اللوحة نفسها إلى العنوان الجديد بعد التطبيق.</p>'+
+      saveRow("lan-save", "حفظ وتطبيق إعدادات LAN وDHCP");
+  }
+  return cardWrap("إعدادات LAN وDHCP", ICON.globe, inner);
+}
+async function applyLanDhcp(){
+  const ip = val("f-lan-ip"), mask = val("f-lan-mask");
+  if(!ip){ toast("أدخل عنوان الراوتر", true); return; }
+  const ok = await confirmModal("تطبيق إعدادات LAN وDHCP",
+    "سيتم حفظ الإعدادات وإعادة تحميل الشبكة. إذا غيّرت عنوان الراوتر ستحتاج لفتح اللوحة على العنوان الجديد.", "تطبيق", false);
+  if(!ok) return;
+  try{
+    await ubusCall("uci","set",{config:"network", section:"lan", values:{ipaddr:ip, netmask:mask}});
+    await ubusCall("uci","set",{config:"dhcp", section:"lan", values:{
+      ignore: chk("f-dhcp-on")? "0":"1",
+      start: val("f-dhcp-start")||"100", limit: val("f-dhcp-limit")||"150",
+      leasetime: val("f-dhcp-lease")||"12h" }});
+    const cur = (S.cfg.dhcp && S.cfg.dhcp.lan)? asList(S.cfg.dhcp.lan.dhcp_option).filter(o=> !/^6,/.test(o)) : [];
+    const dns = val("f-dns").split(/[,\s]+/).filter(Boolean);
+    if(dns.length) cur.push("6,"+dns.join(","));
+    if(cur.length) await ubusCall("uci","set",{config:"dhcp", section:"lan", values:{dhcp_option:cur}});
+    else await ubusTry("uci","delete",{config:"dhcp", section:"lan", option:"dhcp_option"});
+    await ubusCall("uci","commit",{config:"network"});
+    await ubusCall("uci","commit",{config:"dhcp"});
+    await reloadNetwork();
+    invalidateCfg("network","dhcp");
+    S.editing = false;
+    toast("تم حفظ إعدادات LAN وDHCP وتطبيقها");
+    setTimeout(()=>refresh(true), 1000);
+  }catch(e){ toast("فشل الحفظ: "+e.message, true); }
+}
+
+/* =====================================================================
+   الشبكة: WAN
+   ===================================================================== */
+function secWanCfg(){
+  ensureCfg("network");
+  const net = S.cfg.network;
+  let inner;
+  if(net===undefined) inner = secLoading();
+  else if(!net || !net.wan) inner = secNA("تعذّرت قراءة إعدادات WAN");
+  else{
+    const w = net.wan, proto = w.proto || "dhcp";
+    inner =
+      fldSel("f-wan-proto", "طريقة الاتصال", [["dhcp","DHCP — تلقائي"],["pppoe","PPPoE"],["static","IP ثابت"]], proto, "wan-proto")+
+      '<div id="wanPppoe" class="'+(proto==="pppoe"? "" : "hidden")+'">'+
+        fld("f-wan-user", "اسم مستخدم PPPoE", w.username || "")+
+        fld("f-wan-pass", "كلمة مرور PPPoE", w.password || "", {type:"password"})+
+      '</div>'+
+      '<div id="wanStatic" class="'+(proto==="static"? "" : "hidden")+'">'+
+        '<div class="fgrid">'+
+          fld("f-wan-ip", "العنوان الثابت", w.ipaddr || "")+
+          fld("f-wan-mask", "قناع الشبكة", w.netmask || "255.255.255.0")+
+        '</div>'+
+        fld("f-wan-gw", "البوابة (Gateway)", w.gateway || "")+
+        fld("f-wan-dns", "خوادم DNS", asList(w.dns).join(", "), {ph:"8.8.8.8, 1.1.1.1"})+
+      '</div>'+
+      '<p class="small">عند الحفظ تُكتب الإعدادات إلى الراوتر ثم يُعاد توصيل WAN تلقائيًا.</p>'+
+      saveRow("wan-save", "حفظ وتطبيق إعدادات WAN");
+  }
+  return cardWrap("إعدادات WAN (الإنترنت)", ICON.globe, inner);
+}
+async function applyWan(){
+  const proto = val("f-wan-proto");
+  const ok = await confirmModal("تطبيق إعدادات WAN",
+    "سيتم حفظ الإعدادات وإعادة توصيل الإنترنت. سينقطع الاتصال لبضع ثوانٍ.", "تطبيق", false);
+  if(!ok) return;
+  try{
+    const values = { proto };
+    if(proto==="pppoe"){ values.username = val("f-wan-user"); values.password = val("f-wan-pass"); }
+    if(proto==="static"){
+      values.ipaddr = val("f-wan-ip"); values.netmask = val("f-wan-mask"); values.gateway = val("f-wan-gw");
+      const dns = val("f-wan-dns").split(/[,\s]+/).filter(Boolean);
+      if(dns.length) values.dns = dns;
+    }
+    await ubusCall("uci","set",{config:"network", section:"wan", values});
+    if(proto!=="static") await ubusTry("uci","delete",{config:"network", section:"wan", option:"dns"});
+    if(proto!=="pppoe"){ await ubusTry("uci","delete",{config:"network", section:"wan", option:"username"}); await ubusTry("uci","delete",{config:"network", section:"wan", option:"password"}); }
+    await ubusCall("uci","commit",{config:"network"});
+    invalidateCfg("network");
+    await reloadNetwork();
+    try{
+      await ubusCall("network.interface.wan","down",{});
+      await new Promise(r=>setTimeout(r, 800));
+      await ubusCall("network.interface.wan","up",{});
+    }catch(e){ /* إعادة التحميل وحدها قد تكفي */ }
+    S.editing = false;
+    toast("تم حفظ إعدادات WAN وإعادة الاتصال");
+    setTimeout(()=>refresh(true), 2000);
+  }catch(e){ toast("فشل الحفظ: "+e.message, true); }
+}
+
+/* =====================================================================
+   الشبكة: تحويل المنافذ وقواعد الجدار الناري
+   ===================================================================== */
+function fwSections(type){
+  const fw = S.cfg.firewall;
+  if(!fw) return [];
+  return Object.entries(fw).filter(([n,v])=> v[".type"]===type).map(([n,v])=> ({...v, _sec:n}));
+}
+function secPortFwd(){
+  ensureCfg("firewall");
+  const fw = S.cfg.firewall;
+  let inner;
+  if(fw===undefined) inner = secLoading();
+  else if(!fw) inner = secNA("تعذّرت قراءة إعدادات الجدار الناري");
+  else{
+    const reds = fwSections("redirect");
+    inner = reds.length?
+      '<div class="scroll-x"><table class="tbl"><tr><th>الاسم</th><th>البروتوكول</th><th>المنفذ الخارجي</th><th>الجهاز الداخلي</th><th>المنفذ الداخلي</th><th></th></tr>'+
+      reds.map(r=> '<tr><td><b>'+esc(r.name||"(بدون اسم)")+'</b></td>'+
+        '<td class="ltr">'+esc(r.proto||"tcp udp")+'</td>'+
+        '<td class="ltr">'+esc(r.src_dport||DASH)+'</td>'+
+        '<td class="ltr">'+esc(r.dest_ip||DASH)+'</td>'+
+        '<td class="ltr">'+esc(r.dest_port||r.src_dport||DASH)+'</td>'+
+        '<td><button class="btn sm danger" data-act="fw-del-redirect" data-section="'+esc(r._sec)+'">حذف</button></td></tr>').join("")+
+      '</table></div>'
+      : '<div class="empty">لا توجد قواعد تحويل منافذ بعد</div>';
+    inner +=
+      '<div class="sub-sep"><div class="mid" style="margin-bottom:8px">قاعدة جديدة</div><div class="fgrid">'+
+        fld("f-pr-name", "اسم القاعدة", "", {ph:"كاميرا، خادم…"})+
+        fldSel("f-pr-proto", "البروتوكول", [["tcp","TCP"],["udp","UDP"],["tcpudp","TCP+UDP"]], "tcp")+
+        fld("f-pr-ext", "المنفذ الخارجي", "", {type:"number", ph:"8080"})+
+        fld("f-pr-ip", "عنوان الجهاز الداخلي", "", {ph:"192.168.1.50"})+
+        fld("f-pr-int", "المنفذ الداخلي", "", {type:"number", ph:"80"})+
+      '</div>'+
+      '<div class="actions"><button class="btn" data-act="fw-add-redirect">إضافة قاعدة تحويل</button></div></div>';
+  }
+  return cardWrap("تحويل المنافذ (Port Forwarding)", ICON.cable, inner);
+}
+function secFwRules(){
+  ensureCfg("firewall");
+  const fw = S.cfg.firewall;
+  let inner;
+  if(fw===undefined) inner = secLoading();
+  else if(!fw) inner = secNA("تعذّرت قراءة إعدادات الجدار الناري");
+  else{
+    const rules = fwSections("rule");
+    inner = rules.length?
+      '<div class="scroll-x"><table class="tbl"><tr><th>الاسم</th><th>المصدر</th><th>البروتوكول</th><th>منفذ الوجهة</th><th>الإجراء</th><th></th></tr>'+
+      rules.map(r=> '<tr><td><b>'+esc(r.name||"(بدون اسم)")+'</b></td>'+
+        '<td class="ltr">'+esc(r.src||DASH)+'</td>'+
+        '<td class="ltr">'+esc(r.proto||DASH)+'</td>'+
+        '<td class="ltr">'+esc(r.dest_port||"أي")+'</td>'+
+        '<td>'+esc(r.target||DASH)+'</td>'+
+        '<td><button class="btn sm danger" data-act="fw-del-rule" data-section="'+esc(r._sec)+'">حذف</button></td></tr>').join("")+
+      '</table></div>'
+      : '<div class="empty">لا توجد قواعد جدار ناري مخصصة</div>';
+    inner +=
+      '<div class="sub-sep"><div class="mid" style="margin-bottom:8px">قاعدة جديدة</div><div class="fgrid">'+
+        fld("f-ru-name", "اسم القاعدة", "", {ph:"حظر Telnet…"})+
+        fldSel("f-ru-src", "المصدر", [["wan","WAN (الإنترنت)"],["lan","LAN (الشبكة المحلية)"]], "wan")+
+        fldSel("f-ru-proto", "البروتوكول", [["tcp","TCP"],["udp","UDP"],["tcpudp","TCP+UDP"],["icmp","ICMP"]], "tcp")+
+        fld("f-ru-port", "منفذ الوجهة", "", {type:"number", ph:"23"})+
+        fldSel("f-ru-target", "الإجراء", [["ACCEPT","قبول ACCEPT"],["DROP","إسقاط DROP"],["REJECT","رفض REJECT"]], "DROP")+
+      '</div>'+
+      '<div class="actions"><button class="btn" data-act="fw-add-rule">إضافة قاعدة</button></div></div>';
+  }
+  return cardWrap("قواعد الجدار الناري", ICON.cable, inner);
+}
+async function fwAddRedirect(){
+  const name = val("f-pr-name"), proto = val("f-pr-proto"), ext = val("f-pr-ext"),
+        ip = val("f-pr-ip"), intp = val("f-pr-int");
+  if(!ext || !ip){ toast("أدخل المنفذ الخارجي وعنوان الجهاز الداخلي", true); return; }
+  try{
+    await ubusCall("uci","add",{config:"firewall", type:"redirect", values:{
+      name: name||("port-"+ext), target:"DNAT", src:"wan", dest:"lan",
+      proto: proto==="tcpudp"? "tcp udp" : proto,
+      src_dport: ext, dest_ip: ip, dest_port: intp||ext }});
+    await ubusCall("uci","commit",{config:"firewall"});
+    await reloadFirewall();
+    invalidateCfg("firewall"); S.editing = false;
+    toast("أُضيفت قاعدة التحويل وطُبّقت");
+    render();
+  }catch(e){ toast("فشل الإضافة: "+e.message, true); }
+}
+async function fwAddRule(){
+  const name = val("f-ru-name"), proto = val("f-ru-proto"), src = val("f-ru-src"),
+        port = val("f-ru-port"), target = val("f-ru-target");
+  if(!port){ toast("أدخل منفذ الوجهة", true); return; }
+  try{
+    await ubusCall("uci","add",{config:"firewall", type:"rule", values:{
+      name: name||("rule-"+port), src, proto: proto==="tcpudp"? "tcp udp" : proto,
+      dest_port: port, target }});
+    await ubusCall("uci","commit",{config:"firewall"});
+    await reloadFirewall();
+    invalidateCfg("firewall"); S.editing = false;
+    toast("أُضيفت قاعدة الجدار الناري وطُبّقت");
+    render();
+  }catch(e){ toast("فشل الإضافة: "+e.message, true); }
+}
+async function fwDel(section){
+  const ok = await confirmModal("حذف القاعدة", "سيتم حذف هذه القاعدة من الجدار الناري نهائيًا وتطبيق التغيير فورًا.", "حذف", true);
+  if(!ok) return;
+  try{
+    await ubusCall("uci","delete",{config:"firewall", section});
+    await ubusCall("uci","commit",{config:"firewall"});
+    await reloadFirewall();
+    invalidateCfg("firewall");
+    toast("تم حذف القاعدة");
+    render();
+  }catch(e){ toast("فشل الحذف: "+e.message, true); }
+}
+
+/* =====================================================================
+   الأجهزة: حجوزات ثابتة + حظر/طرد
+   ===================================================================== */
+function blockedMacs(){
+  const w = S.cfg.wireless, set = new Set();
+  if(!w) return set;
+  for(const v of Object.values(w))
+    if(v[".type"]==="wifi-iface" && v.macfilter==="deny")
+      for(const m of asList(v.maclist)) set.add(m.toUpperCase());
+  return set;
+}
+function reservedMacs(){
+  const dh = S.cfg.dhcp, set = new Set();
+  if(!dh) return set;
+  for(const v of Object.values(dh))
+    if(v[".type"]==="host") for(const m of asList(v.mac)) set.add(m.toUpperCase());
+  return set;
+}
+function secHosts(){
+  ensureCfg("dhcp");
+  const dh = S.cfg.dhcp;
+  let inner;
+  if(dh===undefined) inner = secLoading();
+  else if(!dh) inner = secNA("تعذّرت قراءة إعدادات DHCP");
+  else{
+    const hosts = Object.entries(dh).filter(([n,v])=> v[".type"]==="host").map(([n,v])=> ({...v, _sec:n}));
+    inner = hosts.length?
+      hosts.map(hx=> '<div class="client"><div class="avatar">'+ICON.cable+'</div>'+
+        '<div class="info"><div class="nm">'+esc(hx.name||"حجز ثابت")+'</div>'+
+        '<div class="dt ltr">'+esc(hx.ip||DASH)+' • '+esc(asList(hx.mac).join(" "))+'</div></div>'+
+        '<button class="btn sm danger" data-act="host-del" data-section="'+esc(hx._sec)+'">حذف</button></div>').join("")
+      : '<div class="empty">لا توجد حجوزات IP ثابتة بعد</div>';
+    inner +=
+      '<div class="sub-sep"><div class="mid" style="margin-bottom:8px">حجز جديد</div><div class="fgrid">'+
+        fld("f-host-name", "اسم الجهاز", "")+
+        fld("f-host-mac", "عنوان MAC", "", {ph:"AA:BB:CC:DD:EE:FF"})+
+        fld("f-host-ip", "العنوان الثابت", "", {ph:"192.168.1.50"})+
+      '</div>'+
+      '<div class="actions"><button class="btn" data-act="host-add">إضافة حجز ثابت</button></div></div>';
+  }
+  return cardWrap("حجوزات IP الثابتة (DHCP)", ICON.users, inner);
+}
+async function hostAdd(name, mac, ip){
+  if(!mac || !ip){ toast("أدخل عنوان MAC والعنوان الثابت", true); return false; }
+  try{
+    await ubusCall("uci","add",{config:"dhcp", type:"host",
+      values:{ name: name||"device", mac: mac.toUpperCase(), ip }});
+    await ubusCall("uci","commit",{config:"dhcp"});
+    invalidateCfg("dhcp");
+    return true;
+  }catch(e){ toast("فشل الحجز: "+e.message, true); return false; }
+}
+async function hostAddFromForm(){
+  if(await hostAdd(val("f-host-name"), val("f-host-mac"), val("f-host-ip"))){
+    S.editing = false; toast("أُضيف الحجز الثابت"); render();
+  }
+}
+async function reserveClient(el){
+  const out = await formModal("حجز IP ثابت", [
+    {id:"name", label:"اسم الجهاز", val: el.dataset.name||""},
+    {id:"mac", label:"عنوان MAC", val: el.dataset.mac||"", ltr:true},
+    {id:"ip", label:"العنوان الثابت", val: el.dataset.ip||"", ltr:true},
+  ], "حجز");
+  if(!out) return;
+  if(await hostAdd(out.name, out.mac, out.ip)){ toast("تم حجز "+out.ip+" لهذا الجهاز"); render(); }
+}
+async function hostDel(section){
+  const ok = await confirmModal("حذف الحجز", "سيتم حذف حجز IP الثابت هذا من إعدادات DHCP.", "حذف", true);
+  if(!ok) return;
+  try{
+    await ubusCall("uci","delete",{config:"dhcp", section});
+    await ubusCall("uci","commit",{config:"dhcp"});
+    invalidateCfg("dhcp");
+    toast("تم حذف الحجز");
+    render();
+  }catch(e){ toast("فشل الحذف: "+e.message, true); }
+}
+function ifaceSectionForIfname(ifname){
+  const d = S.data;
+  if(!d || !ifname) return null;
+  const s = d.ssids.find(x=> x.ifname===ifname);
+  return s? s.section : null;
+}
+function sectionForMac(mac){
+  const w = S.cfg.wireless || {};
+  for(const [name, v] of Object.entries(w))
+    if(v[".type"]==="wifi-iface" && asList(v.maclist).map(x=> x.toUpperCase()).includes(mac.toUpperCase()))
+      return name;
+  return null;
+}
+async function blockMac(mac, ifname, block){
+  let sec = ifaceSectionForIfname(ifname);
+  if(!sec && !block) sec = sectionForMac(mac);
+  if(!sec){ toast("تعذّر تحديد شبكة الواي فاي لهذا الجهاز", true); return; }
+  const w = S.cfg.wireless || {};
+  const cur = asList((w[sec]||{}).maclist).map(x=> x.toUpperCase());
+  const target = mac.toUpperCase();
+  const list = block? Array.from(new Set([...cur, target])) : cur.filter(m=> m!==target);
+  try{
+    if(block){
+      await ubusCall("uci","set",{config:"wireless", section:sec, values:{macfilter:"deny", maclist:list}});
+    }else if(list.length){
+      await ubusCall("uci","set",{config:"wireless", section:sec, values:{maclist:list}});
+    }else{
+      await ubusCall("uci","set",{config:"wireless", section:sec, values:{macfilter:"disable"}});
+      await ubusTry("uci","delete",{config:"wireless", section:sec, option:"maclist"});
+    }
+    await ubusCall("uci","commit",{config:"wireless"});
+    await reloadNetwork();
+    invalidateCfg("wireless");
+    toast(block? "تم حظر الجهاز من هذه الشبكة" : "تم فكّ حظر الجهاز");
+    setTimeout(()=>refresh(true), 1000);
+  }catch(e){ toast("فشل الإجراء: "+e.message, true); }
+}
+async function kickClient(mac, ifname){
+  if(!ifname){ toast("لا توجد واجهة واي فاي معروفة لهذا الجهاز", true); return; }
+  const ok = await confirmModal("طرد الجهاز",
+    "سيتم فصل هذا الجهاز عن الواي فاي الآن. قد يعيد الاتصال تلقائيًا إن لم يكن محظورًا.", "طرد الجهاز", true);
+  if(!ok) return;
+  const r = await ubusTry("hostapd."+ifname, "del_client", {addr: mac, deauth: true, ban_time: 0});
+  if(r == null){ toast("طرد الأجهزة غير متاح على هذا الراوتر (hostapd)", true); return; }
+  toast("تم طرد الجهاز من الشبكة");
+  setTimeout(()=>refresh(true), 800);
+}
+
+/* =====================================================================
+   الواي فاي: إعدادات متقدمة + شبكة ضيوف + جدولة
+   ===================================================================== */
+function secWifiAdv(d){
+  ensureCfg("wireless");
+  const w = S.cfg.wireless;
+  let inner;
+  if(w===undefined) inner = secLoading();
+  else if(!w) inner = secNA("تعذّرت قراءة إعدادات الواي فاي");
+  else if(!d.radios.length) inner = '<div class="empty">لا توجد راديوهات مقروءة</div>';
+  else{
+    inner = "";
+    for(const r of d.radios){
+      const sec = w[r.section] || {};
+      const is5 = sec.band==="5g" || sec.hwmode==="11a";
+      const chans = is5? ["auto","36","40","44","48","52","56","60","64","100","104","108","112","116","120","124","128","132","136","140","149","153","157","161","165"]
+                       : ["auto","1","2","3","4","5","6","7","8","9","10","11","12","13"];
+      inner +=
+        '<div class="sub-sep"><div class="mid" style="margin-bottom:8px">راديو <span class="ltr">'+esc(r.section)+'</span> '+
+        '<span class="small">('+(is5? "5GHz":"2.4GHz")+(sec.htmode? " • "+esc(sec.htmode):"")+')</span></div>'+
+        '<div class="fgrid">'+
+          fldSel("f-rad-"+r.section+"-ch", "القناة", chans.map(c=> [c, c==="auto"? "تلقائية" : "قناة "+c]), String(sec.channel||"auto"))+
+          fld("f-rad-"+r.section+"-tx", "قوة الإرسال txpower (dBm)", sec.txpower || "", {ph:"فارغ = افتراضي"})+
+          fld("f-rad-"+r.section+"-cc", "رمز الدولة", sec.country || "", {ph:"PS"})+
+        '</div>'+
+        '<div class="actions"><button class="btn sm" data-act="radio-save" data-section="'+esc(r.section)+'">حفظ إعدادات الراديو</button></div></div>';
+    }
+  }
+  return cardWrap("إعدادات الواي فاي المتقدمة", ICON.wifi, inner);
+}
+async function radioSave(section){
+  try{
+    await ubusCall("uci","set",{config:"wireless", section, values:{channel: val("f-rad-"+section+"-ch")||"auto"}});
+    const tx = val("f-rad-"+section+"-tx"), cc = val("f-rad-"+section+"-cc").toUpperCase();
+    if(tx) await ubusCall("uci","set",{config:"wireless", section, values:{txpower: tx}});
+    else await ubusTry("uci","delete",{config:"wireless", section, option:"txpower"});
+    if(cc) await ubusCall("uci","set",{config:"wireless", section, values:{country: cc}});
+    else await ubusTry("uci","delete",{config:"wireless", section, option:"country"});
+    await ubusCall("uci","commit",{config:"wireless"});
+    await reloadNetwork();
+    invalidateCfg("wireless");
+    S.editing = false;
+    toast("تم حفظ إعدادات الراديو "+section);
+    setTimeout(()=>refresh(true), 1200);
+  }catch(e){ toast("فشل الحفظ: "+e.message, true); }
+}
+function secGuest(d){
+  ensureCfg("wireless");
+  const w = S.cfg.wireless;
+  let inner;
+  if(w===undefined) inner = secLoading();
+  else if(!w) inner = secNA("تعذّرت قراءة إعدادات الواي فاي");
+  else if(!d.radios.length) inner = '<div class="empty">لا توجد راديوهات لإنشاء شبكة عليها</div>';
+  else{
+    inner =
+      fld("f-guest-ssid", "اسم شبكة الضيوف", "ضيوف WESAM")+
+      fld("f-guest-key", "كلمة المرور (اختياري — فارغ = شبكة مفتوحة)", "", {type:"password"})+
+      fldSel("f-guest-radio", "على راديو", d.radios.map(r=> [r.section, r.section]), d.radios[0].section)+
+      '<p class="small">تُنشأ الشبكة على نفس الشبكة المحلية مع تفعيل عزل الأجهزة (AP isolation): الضيوف يصلون إلى الإنترنت ولا يرون بعضهم بعضًا. تنبيه صادق: ليست شبكة منفصلة بنطاق عناوين مستقل (VLAN) — لذلك قد يرى الضيف أجهزة الشبكة المحلية على مستوى العناوين إن تعطّل العزل.</p>'+
+      '<div class="actions"><button class="btn" data-act="guest-add">إنشاء شبكة ضيوف</button></div>';
+  }
+  return cardWrap("شبكة ضيوف", ICON.users, inner);
+}
+async function guestAdd(){
+  const ssid = val("f-guest-ssid"), key = val("f-guest-key"), radio = val("f-guest-radio");
+  if(!ssid){ toast("أدخل اسم شبكة الضيوف", true); return; }
+  if(key && key.length < 8){ toast("كلمة المرور قصيرة — الحد الأدنى ٨ أحرف", true); return; }
+  const values = { device: radio, mode: "ap", network: "lan", ssid,
+    encryption: key? "psk2" : "none", isolate: "1", disabled: "0" };
+  if(key) values.key = key;
+  try{
+    await ubusCall("uci","add",{config:"wireless", type:"wifi-iface", values});
+    await ubusCall("uci","commit",{config:"wireless"});
+    await reloadNetwork();
+    invalidateCfg("wireless");
+    S.editing = false;
+    toast("تم إنشاء شبكة الضيوف «"+ssid+"»");
+    setTimeout(()=>refresh(true), 1500);
+  }catch(e){ toast("فشل الإنشاء: "+e.message, true); }
+}
+function dayChks(name, selected){
+  const days = [[0,"الأحد"],[1,"الاثنين"],[2,"الثلاثاء"],[3,"الأربعاء"],[4,"الخميس"],[5,"الجمعة"],[6,"السبت"]];
+  return '<div class="days">'+days.map(([v,l])=>
+    '<label><input type="checkbox" name="'+name+'" value="'+v+'"'+(selected.includes(String(v))? " checked":"")+'><span>'+l+'</span></label>'
+  ).join("")+'</div>';
+}
+function parseCronEntry(text, marker){
+  if(!text) return null;
+  const line = text.split("\n").find(l=> l.includes(marker));
+  if(!line) return null;
+  const p = line.trim().split(/\s+/);
+  if(p.length < 5) return null;
+  return { min: p[0], hour: p[1], dow: p[4] };
+}
+function ensureCron(){
+  if(S.cron !== null || S.cronLoading) return;
+  S.cronLoading = true;
+  (async ()=>{
+    try{
+      const r = await ubusCall("file","read",{path:CRON_PATH});
+      S.cron = { ok:true, text: r && r.data? b64ToStr(r.data) : "" };
+    }catch(e){ S.cron = { ok:false, text:"" }; }
+    S.cronLoading = false;
+    render();
+  })();
+}
+async function writeCron(text){
+  await ubusCall("file","write",{path:CRON_PATH, data: strToB64(text)});
+  S.cron = { ok:true, text };
+}
+function cronRebuild(mut){
+  const base = (S.cron && S.cron.ok)? S.cron.text : "";
+  let lines = base.split("\n").filter(l=> l.trim()!=="");
+  lines = mut(lines);
+  return lines.join("\n")+"\n";
+}
+function secWifiSched(){
+  ensureCron();
+  let inner;
+  if(!S.cron) inner = secLoading();
+  else if(!S.cron.ok) inner = secNA("تعذّرت قراءة ملف المهام المجدولة — غالبًا صلاحيات كائن file غير ممنوحة");
+  else{
+    const off = parseCronEntry(S.cron.text, MARK_WIFI_OFF);
+    const on  = parseCronEntry(S.cron.text, MARK_WIFI_ON);
+    const dows = off? (off.dow==="*"? ["0","1","2","3","4","5","6"] : off.dow.split(",")) : ["0","1","2","3","4","5","6"];
+    inner =
+      fldSwitch("f-ws-on", "تفعيل جدولة الواي فاي", !!off)+
+      '<div class="fgrid">'+
+        fld("f-ws-off", "إطفاء الواي فاي الساعة", off? pad2(off.hour)+":"+pad2(off.min) : "23:00", {type:"time"})+
+        fld("f-ws-on-t", "تشغيل الواي فاي الساعة", on? pad2(on.hour)+":"+pad2(on.min) : "07:00", {type:"time"})+
+      '</div>'+
+      '<div class="field"><label>أيام التكرار</label>'+dayChks("ws-day", dows)+'</div>'+
+      '<p class="small">تُحفظ كمهام cron على الراوتر (‎/sbin/wifi down‎ و ‎up‎). خدمة cron ترصد الملف وتطبّقه تلقائيًا خلال دقيقة.</p>'+
+      saveRow("wifi-sched-save", "حفظ جدولة الواي فاي");
+  }
+  return cardWrap("جدولة الواي فاي", ICON.wifi, inner);
+}
+async function wifiSchedSave(){
+  const en = chk("f-ws-on");
+  const off = val("f-ws-off")||"23:00", on = val("f-ws-on-t")||"07:00";
+  const days = $$('input[name="ws-day"]:checked').map(x=> x.value);
+  const dow = (days.length===7 || days.length===0)? "*" : days.join(",");
+  const [oh, om] = off.split(":"), [nh, nm] = on.split(":");
+  try{
+    const text = cronRebuild(lines=>{
+      lines = lines.filter(l=> !l.includes(MARK_WIFI_OFF) && !l.includes(MARK_WIFI_ON));
+      if(en){
+        lines.push(Number(om)+" "+Number(oh)+" * * "+dow+" /sbin/wifi down # "+MARK_WIFI_OFF);
+        lines.push(Number(nm)+" "+Number(nh)+" * * "+dow+" /sbin/wifi up # "+MARK_WIFI_ON);
+      }
+      return lines;
+    });
+    await writeCron(text);
+    S.editing = false;
+    toast("تم حفظ جدولة الواي فاي");
+    render();
+  }catch(e){ toast("فشل حفظ الجدولة: "+e.message+" — قد تكون صلاحيات كتابة الملفات غير متاحة على هذا الراوتر", true); }
+}
+/* =====================================================================
+   النظام: سجل النظام
+   ===================================================================== */
+function fmtLogEntry(e){
+  let ts = "";
+  if(e.time){
+    const t = new Date(e.time > 1e11? e.time : e.time*1000);
+    if(!isNaN(t)) ts = "["+t.toLocaleString("en-GB")+"] ";
+  }
+  return ts + (e.facility? e.facility+": " : "") + (e.msg || e.message || "");
+}
+function logText(){
+  const logs = S.x.logs;
+  if(logs === undefined || logs === null) return "اضغط «تحديث السجل» لعرض آخر أحداث النظام.";
+  if(logs === false) return "غير متاح على هذا الراوتر — تعذّرت قراءة سجل النظام عبر ubus (log).";
+  if(!logs.length) return "السجل فارغ حاليًا.";
+  return logs.map(fmtLogEntry).join("\n");
+}
+function secLogs(){
+  const inner =
+    '<div class="actions" style="margin-top:0; margin-bottom:10px">'+
+      '<button class="btn sm" data-act="log-refresh">تحديث السجل</button>'+
+      '<label style="display:flex; align-items:center; gap:7px; font-size:13.5px; color:var(--mut)">'+
+      '<input type="checkbox" id="f-log-follow" class="noedit" data-chg="log-follow"'+(S.logFollow? " checked":"")+'> متابعة حية (كل ٣ ثوانٍ)</label>'+
+    '</div>'+
+    '<div class="logbox" id="logBox">'+esc(logText())+'</div>';
+  return cardWrap("سجل النظام", ICON.cpu, inner);
+}
+async function loadLogs(){
+  const r = await ubusTry("log","read",{lines:200});
+  S.x.logs = (!r || !Array.isArray(r.log))? false : r.log.slice().reverse();
+  const lb = $("#logBox");
+  if(lb) lb.textContent = logText();
+  else if(S.view==="system") render();
+}
+function stopLogTimerOnly(){ if(S.logTimer){ clearInterval(S.logTimer); S.logTimer = null; } }
+function stopLogFollow(){ stopLogTimerOnly(); S.logFollow = false; }
+
+/* =====================================================================
+   النظام: إعادة تشغيل مجدولة
+   ===================================================================== */
+function secSchedReboot(){
+  ensureCron();
+  let inner;
+  if(!S.cron) inner = secLoading();
+  else if(!S.cron.ok) inner = secNA("تعذّرت قراءة ملف المهام المجدولة — غالبًا صلاحيات كائن file غير ممنوحة");
+  else{
+    const e = parseCronEntry(S.cron.text, MARK_REBOOT);
+    inner =
+      fldSwitch("f-rb-on", "تفعيل إعادة التشغيل المجدولة", !!e)+
+      '<div class="fgrid">'+
+        fldSel("f-rb-day", "اليوم", [["*","كل يوم"],["0","الأحد"],["1","الاثنين"],["2","الثلاثاء"],["3","الأربعاء"],["4","الخميس"],["5","الجمعة"],["6","السبت"]], e? e.dow : "5")+
+        fld("f-rb-time", "الساعة", e? pad2(e.hour)+":"+pad2(e.min) : "04:00", {type:"time"})+
+      '</div>'+
+      '<p class="small">تُحفظ كمهمة cron (‎/sbin/reboot‎) على الراوتر.</p>'+
+      saveRow("reboot-sched-save", "حفظ إعادة التشغيل المجدولة");
+  }
+  return cardWrap("إعادة تشغيل مجدولة", ICON.cpu, inner);
+}
+async function rebootSchedSave(){
+  const en = chk("f-rb-on");
+  const day = val("f-rb-day") || "*";
+  const [h, m] = (val("f-rb-time")||"04:00").split(":");
+  try{
+    const text = cronRebuild(lines=>{
+      lines = lines.filter(l=> !l.includes(MARK_REBOOT));
+      if(en) lines.push(Number(m)+" "+Number(h)+" * * "+day+" /sbin/reboot # "+MARK_REBOOT);
+      return lines;
+    });
+    await writeCron(text);
+    S.editing = false;
+    toast("تم حفظ إعادة التشغيل المجدولة");
+    render();
+  }catch(e){ toast("فشل الحفظ: "+e.message+" — قد تكون صلاحيات كتابة الملفات غير متاحة", true); }
+}
+
+/* =====================================================================
+   النظام: النسخ الاحتياطي والاستعادة وترقية الفيرموير
+   ===================================================================== */
+function secBackup(){
+  const inner =
+    '<p class="small">النسخة الاحتياطية تشمل كل إعدادات الراوتر. تُنشأ على الراوتر نفسه (sysupgrade -b) ثم تُقرأ وتُنزَّل إلى جهازك.</p>'+
+    '<div class="actions"><button class="btn" data-act="backup-create">إنشاء نسخة احتياطية وتنزيلها</button></div>'+
+    '<div id="backupStatus" class="small" style="margin-top:6px"></div>'+
+    '<div class="sub-sep"><div class="mid" style="margin-bottom:8px">استعادة نسخة احتياطية</div>'+
+      '<div class="field"><label for="restoreFile">ملف النسخة الاحتياطية (.tar.gz)</label>'+
+      '<input type="file" id="restoreFile" accept=".tar.gz,.tgz,.gz"></div>'+
+      '<div class="actions"><button class="btn danger" data-act="restore-go">استعادة النسخة إلى الراوتر</button></div>'+
+      '<p class="small">الاستعادة تستبدل إعدادات الراوتر الحالية ثم يعيد الراوتر تشغيل خدماته.</p></div>';
+  let h = cardWrap("النسخ الاحتياطي والاستعادة", ICON.disk, inner);
+  h += '<div class="card section-gap danger-zone"><h3>'+ICON.cpu+' ترقية فيرموير الراوتر</h3>'+
+    '<p class="small" style="color:#fecdd3">خطر حقيقي: صورة غير مناسبة لطراز الراوتر أو انقطاع الكهرباء أثناء الترقية قد يعطّل الجهاز. تأكد تمامًا من ملف الصورة قبل البدء.</p>'+
+    '<div class="field"><label for="fwFile">ملف صورة الفيرموير (.bin / .img)</label>'+
+    '<input type="file" id="fwFile" accept=".bin,.img,.trx"></div>'+
+    fldSwitch("f-fw-keep", "الاحتفاظ بالإعدادات الحالية بعد الترقية", true)+
+    '<div class="actions"><button class="btn danger" data-act="fw-go">بدء الترقية</button></div></div>';
+  return h;
+}
+function aclDenied(e){
+  return e && (e.ubusStatus===6 || /denied|permission|غير مصر|صلاحيات/i.test(e.message||""));
+}
+async function backupCreate(){
+  const stEl = $("#backupStatus");
+  const setStatus = t=>{ if(stEl) stEl.textContent = t; };
+  try{
+    setStatus("جارٍ إنشاء النسخة على الراوتر…");
+    const r = await ubusCall("file","exec",{command:"/sbin/sysupgrade", params:["-b","/tmp/wesam-backup.tar.gz"]});
+    if(r && r.code!==undefined && r.code!==0) throw new Error("أمر sysupgrade أعاد الرمز "+r.code);
+    setStatus("جارٍ قراءة النسخة من الراوتر…");
+    const f = await ubusCall("file","read",{path:"/tmp/wesam-backup.tar.gz"});
+    if(!f || !f.data) throw new Error("لم يُرجع الراوتر بيانات النسخة");
+    const bytes = b64ToBytes(f.data);
+    const blob = new Blob([bytes], {type:"application/gzip"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "wesam-backup-"+new Date().toISOString().slice(0,10)+".tar.gz";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=> URL.revokeObjectURL(a.href), 5000);
+    setStatus("تم تنزيل النسخة الاحتياطية ("+fmtBytes(bytes.length)+"). في الأغلفة الأصلية (أندرويد/ويندوز) إن لم يبدأ التنزيل، جرّب من نسخة المتصفح.");
+    toast("تم إنشاء النسخة الاحتياطية وتنزيلها");
+  }catch(e){
+    setStatus("");
+    if(aclDenied(e)) toast("النسخ الاحتياطي غير متاح: صلاحيات file/exec مرفوضة على هذا الراوتر (ACL) — فعّل صلاحيات rpcd للجذر", true);
+    else toast("فشل إنشاء النسخة: "+e.message, true);
+  }
+}
+async function uploadFileToRouter(file, path, stEl){
+  const buf = new Uint8Array(await file.arrayBuffer());
+  const CH = 32768;
+  const total = Math.max(1, Math.ceil(buf.length / CH));
+  for(let i=0; i<total; i++){
+    const chunk = buf.subarray(i*CH, Math.min(buf.length, (i+1)*CH));
+    await ubusCall("file","write",{path, data: bytesToB64(chunk), append: i>0});
+    if(stEl) stEl.textContent = "جارٍ الرفع إلى الراوتر… "+Math.round((i+1)/total*100)+"%";
+  }
+}
+async function restoreGo(){
+  const inp = $("#restoreFile");
+  const file = inp && inp.files && inp.files[0];
+  if(!file){ toast("اختر ملف النسخة الاحتياطية أولًا", true); return; }
+  const ok1 = await confirmModal("استعادة نسخة احتياطية — تأكيد ١ من ٢",
+    "سيتم رفع الملف «"+file.name+"» إلى الراوتر. إعدادات الراوتر الحالية ستُستبدل بعد التأكيد الثاني.", "متابعة الرفع", true);
+  if(!ok1) return;
+  const stEl = $("#backupStatus");
+  try{
+    await uploadFileToRouter(file, "/tmp/wesam-restore.tar.gz", stEl);
+  }catch(e){
+    if(stEl) stEl.textContent = "";
+    if(aclDenied(e)) toast("الاستعادة غير متاحة: صلاحيات كتابة الملفات مرفوضة على هذا الراوتر (ACL)", true);
+    else toast("فشل رفع الملف: "+e.message, true);
+    return;
+  }
+  const ok2 = await confirmModal("استعادة نسخة احتياطية — تأكيد أخير",
+    "سيتم الآن تطبيق النسخة على الراوتر فعليًا. لا يمكن التراجع بعد هذه الخطوة.", "استعادة الآن", true);
+  if(!ok2){ if(stEl) stEl.textContent = "أُلغيت الاستعادة بعد الرفع — لم يُطبَّق شيء."; return; }
+  try{
+    await ubusCall("file","exec",{command:"/sbin/sysupgrade", params:["-r","/tmp/wesam-restore.tar.gz"]});
+    toast("بدأت الاستعادة — سيعيد الراوتر تشغيل خدماته");
+  }catch(e){
+    toast("تم إرسال أمر الاستعادة — قد ينقطع الاتصال مؤقتًا أثناء التطبيق");
+  }
+}
+async function fwGo(){
+  const inp = $("#fwFile");
+  const file = inp && inp.files && inp.files[0];
+  if(!file){ toast("اختر ملف صورة الفيرموير أولًا", true); return; }
+  const keep = chk("f-fw-keep");
+  if(!await confirmModal("ترقية الفيرموير — تأكيد ١ من ٣",
+    "أنت على وشك ترقية فيرموير الراوتر بالملف «"+file.name+"» ("+fmtBytes(file.size)+").", "متابعة", true)) return;
+  if(!await confirmModal("ترقية الفيرموير — تأكيد ٢ من ٣",
+    "تأكد أن هذه الصورة مخصصة لطراز راوترك بالضبط (نفس الموديل ونفس الهدف). صورة خاطئة قد تعطّل الجهاز نهائيًا.", "أنا متأكد من الصورة", true)) return;
+  const stEl = $("#backupStatus");
+  try{
+    await uploadFileToRouter(file, "/tmp/wesam-firmware.bin", stEl);
+  }catch(e){
+    if(stEl) stEl.textContent = "";
+    if(aclDenied(e)) toast("الترقية غير متاحة: صلاحيات كتابة الملفات مرفوضة على هذا الراوتر (ACL)", true);
+    else toast("فشل رفع الصورة: "+e.message, true);
+    return;
+  }
+  if(!await confirmModal("ترقية الفيرموير — التأكيد الأخير",
+    "سيبدأ التثبيت الآن"+(keep? " مع الاحتفاظ بالإعدادات الحالية." : " مع مسح الإعدادات (ضبط مصنع).")+
+    " لا تقطع الكهرباء عن الراوتر أثناء الترقية مهما حدث.", "ابدأ الترقية الآن", true)){
+    if(stEl) stEl.textContent = "أُلغيت الترقية بعد الرفع — لم يُثبَّت شيء.";
+    return;
+  }
+  try{
+    const params = [];
+    if(!keep) params.push("-n");
+    params.push("/tmp/wesam-firmware.bin");
+    await ubusCall("file","exec",{command:"/sbin/sysupgrade", params});
+    toast("بدأت الترقية — سينقطع الاتصال أثناء إعادة تشغيل الراوتر");
+  }catch(e){
+    /* غالبًا ينقطع الرد لأن الراوتر بدأ الترقية فعليًا */
+    toast("تم إرسال أمر الترقية — سينقطع الاتصال مؤقتًا أثناء التثبيت");
+  }
+}
+
+/* =====================================================================
+   النظام: تحديد السرعة والأولويات (QoS / SQM)
+   ===================================================================== */
+function secQos(){
+  ensureCfg("sqm"); ensureCfg("qos");
+  const sqm = S.cfg.sqm, qos = S.cfg.qos;
+  let inner;
+  if(sqm===undefined || qos===undefined) inner = secLoading();
+  else{
+    inner = "";
+    if(!sqm){
+      inner += '<p class="small">حزمة SQM غير مثبّتة على هذا الراوتر، لذلك تحديد السرعة الإجمالي غير متاح. ثبّتها من طرفية الراوتر (SSH) ثم حدّث الصفحة:</p>'+
+        '<div class="logbox" style="max-height:none">opkg update && opkg install sqm-scripts luci-app-sqm</div>';
+    }else{
+      const queues = Object.entries(sqm).filter(([n,v])=> v[".type"]==="queue");
+      if(!queues.length)
+        inner += '<div class="empty">حزمة SQM مثبّتة لكن لا توجد واجهات معرّفة بعد — أنشئ أول واجهة من LuCI (Network → SQM QoS).</div>';
+      for(const [sec, v] of queues){
+        inner +=
+          '<div class="sub-sep"><div class="mid" style="margin-bottom:8px">SQM على الواجهة <span class="ltr">'+esc(v.interface||sec)+'</span></div>'+
+          fldSwitch("f-sqm-"+sec+"-on", "تفعيل SQM على هذه الواجهة", v.enabled==="1")+
+          '<div class="fgrid">'+
+            fld("f-sqm-"+sec+"-dl", "حد التنزيل (kbit/s)", v.download||"0", {type:"number"})+
+            fld("f-sqm-"+sec+"-ul", "حد الرفع (kbit/s)", v.upload||"0", {type:"number"})+
+          '</div>'+
+          '<p class="small">٠ يعني بلا حد. يُنصح بضبط ٩٠–٩٥٪ من سرعة الخط الحقيقية لمكافحة امتلاء الطوابير (bufferbloat).</p>'+
+          '<div class="actions"><button class="btn sm" data-act="sqm-save" data-section="'+esc(sec)+'">حفظ إعدادات SQM</button></div></div>';
+      }
+    }
+    inner += '<div class="sub-sep"><div class="mid" style="margin-bottom:6px">أولوية أجهزة بعينها (تصنيف QoS)</div>';
+    if(!qos){
+      inner += '<p class="small">حزمة qos-scripts غير مثبّتة على هذا الراوتر، لذلك قواعد الأولوية حسب الجهاز غير متاحة. ثبّتها من طرفية الراوتر ثم حدّث الصفحة:</p>'+
+        '<div class="logbox" style="max-height:none">opkg update && opkg install qos-scripts luci-app-qos</div>';
+    }else{
+      const rules = Object.entries(qos).filter(([n,v])=> v[".type"]==="classify").map(([n,v])=> ({...v, _sec:n}));
+      const classes = Object.entries(qos).filter(([n,v])=> v[".type"]==="class").map(([n])=> n);
+      inner += rules.length?
+        rules.map(r=> '<div class="kv"><span class="k ltr">'+esc(r.srchost||r.dsthost||DASH)+'</span>'+
+          '<span class="v">'+esc(r.target||DASH)+'&nbsp; <button class="btn sm danger" data-act="qos-del" data-section="'+esc(r._sec)+'">حذف</button></span></div>').join("")
+        : '<div class="empty">لا توجد قواعد تصنيف بعد</div>';
+      inner +=
+        '<div class="fgrid" style="margin-top:10px">'+
+          fld("f-qos-ip", "عنوان IP للجهاز", "", {ph:"192.168.1.110"})+
+          (classes.length? fldSel("f-qos-target", "فئة الأولوية", classes.map(c=> [c,c]), classes[0])
+                          : fld("f-qos-target", "فئة الأولوية", "Normal"))+
+        '</div>'+
+        '<div class="actions"><button class="btn" data-act="qos-add">إضافة قاعدة أولوية</button></div>'+
+        '<p class="small">القاعدة تُصنّف حركة الجهاز إلى فئة أولوية في إعدادات qos؛ معدلات كل فئة تُضبط من أقسام class في نفس الإعدادات أو من LuCI.</p>';
+    }
+  }
+  return cardWrap("تحديد السرعة والأولويات (QoS)", ICON.globe, inner);
+}
+async function sqmSave(section){
+  try{
+    await ubusCall("uci","set",{config:"sqm", section, values:{
+      enabled: chk("f-sqm-"+section+"-on")? "1":"0",
+      download: val("f-sqm-"+section+"-dl")||"0",
+      upload: val("f-sqm-"+section+"-ul")||"0" }});
+    await ubusCall("uci","commit",{config:"sqm"});
+    await ubusTry("file","exec",{command:"/etc/init.d/sqm", params:["restart"]});
+    invalidateCfg("sqm");
+    S.editing = false;
+    toast("تم حفظ إعدادات SQM");
+    render();
+  }catch(e){ toast("فشل الحفظ: "+e.message, true); }
+}
+async function qosAdd(){
+  const ip = val("f-qos-ip"), target = val("f-qos-target");
+  if(!ip){ toast("أدخل عنوان IP للجهاز", true); return; }
+  try{
+    await ubusCall("uci","add",{config:"qos", type:"classify", values:{ target, srchost: ip }});
+    await ubusCall("uci","commit",{config:"qos"});
+    await ubusTry("file","exec",{command:"/etc/init.d/qos", params:["restart"]});
+    invalidateCfg("qos");
+    S.editing = false;
+    toast("أُضيفت قاعدة الأولوية");
+    render();
+  }catch(e){ toast("فشل الإضافة: "+e.message, true); }
+}
+async function qosDel(section){
+  const ok = await confirmModal("حذف قاعدة الأولوية", "سيتم حذف قاعدة تصنيف QoS هذه.", "حذف", true);
+  if(!ok) return;
+  try{
+    await ubusCall("uci","delete",{config:"qos", section});
+    await ubusCall("uci","commit",{config:"qos"});
+    await ubusTry("file","exec",{command:"/etc/init.d/qos", params:["restart"]});
+    invalidateCfg("qos");
+    toast("تم حذف القاعدة");
+    render();
+  }catch(e){ toast("فشل الحذف: "+e.message, true); }
+}
+</script>
+
+</body>
+</html>

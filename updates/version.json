@@ -1,0 +1,7 @@
+{
+  "version": "1.1.0",
+  "notes": "توسعة التحكم الكاملة: إعدادات LAN/DHCP وWAN (PPPoE)، تحويل منافذ وجدار ناري، حجز IP وحظر وطرد الأجهزة، واي فاي متقدم + شبكة ضيوف + جدولة، سجل النظام، إعادة تشغيل مجدولة، نسخ احتياطي واستعادة وتحديث الفيرموير، وحدود سرعة QoS.",
+  "apk": "https://github.com/w2s4m/router-control-app/releases/download/v1.1.0/WESAM-Router-Control.apk",
+  "exe": "https://github.com/w2s4m/router-control-app/releases/download/v1.1.0/WESAM-Router-Control.exe",
+  "web": "https://raw.githubusercontent.com/w2s4m/router-control-app/main/index.html"
+}
