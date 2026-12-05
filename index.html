@@ -6,127 +6,160 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#0a111f">
+<meta name="theme-color" content="#0f0e0d">
 <meta name="application-name" content="لوحة تحكم الراوتر — WESAM TECH">
 <title>لوحة تحكم الراوتر — WESAM TECH</title>
 <style>
 :root{
-  --bg:#0a111f; --bg2:#0d1626; --card:#121e33; --card2:#16233c; --line:#1f2f4d;
-  --txt:#e8eef7; --mut:#8fa3bf; --dim:#5f728f;
-  --teal:#2dd4bf; --amber:#fbbf24; --green:#34d399; --red:#f87171; --blue:#38bdf8;
-  --radius:14px;
+  /* WESAMTECH Command Deck — نفس متغيرات ثيم LuCI */
+  --font-display:Bahnschrift,"Segoe UI Variable Display","Arial Narrow","Roboto Condensed",Tahoma,system-ui,sans-serif;
+  --font-body:"Segoe UI Variable Text","Segoe UI",Tahoma,"Noto Sans Arabic",system-ui,Roboto,Arial,sans-serif;
+  --font-mono:"Cascadia Mono","SF Mono",ui-monospace,"JetBrains Mono",Consolas,Menlo,monospace;
+  --bg:#0f0e0d; --bg2:#0b0a09; --card:#171614; --card2:#1f1d1b; --line:#34302d;
+  --txt:#ece7df; --mut:#aba59b; --dim:#78716a;
+  --teal:#33b3b0; --teal-hi:#6dd5cf; --amber:#e2b15f; --green:#5cc98a; --red:#e8584a; --blue:#6dd5cf;
+  --sidebar-bg:#121110; --sidebar-bg-accent:#0b0a09; --sidebar-text:#ece7df; --sidebar-dim:#a9a399;
+  --radius:4px; --chamfer:10px;
+  --chamfer-clip:polygon(0 0,calc(100% - var(--chamfer)) 0,100% var(--chamfer),100% 100%,var(--chamfer) 100%,0 calc(100% - var(--chamfer)));
 }
 *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
 body{
-  font-family:"Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif;
-  background:radial-gradient(1200px 600px at 80% -10%, #12303a 0%, var(--bg) 55%) fixed, var(--bg);
+  font-family:var(--font-body);
+  background:radial-gradient(1200px 600px at 80% -10%, #1f1d1b 0%, var(--bg) 55%) fixed, var(--bg);
   color:var(--txt); min-height:100vh; font-size:15px; line-height:1.55;
 }
 button{font-family:inherit; cursor:pointer}
-input{font-family:inherit}
-.ltr{direction:ltr; unicode-bidi:embed; font-variant-numeric:tabular-nums}
+input,select,textarea{font-family:inherit}
+.ltr{direction:ltr; unicode-bidi:embed; font-variant-numeric:tabular-nums; font-family:var(--font-mono)}
 .small{font-size:12.5px; color:var(--mut)}
 .hidden{display:none !important}
 
 /* ---------- connect screen ---------- */
 #connectScreen{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:22px 16px 40px}
-.connect-card{width:100%; max-width:420px; background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid var(--line); border-radius:20px; padding:28px 22px; box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.connect-card{width:100%; max-width:420px; background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid var(--line); padding:28px 22px; box-shadow:0 24px 60px rgba(0,0,0,.55); clip-path:var(--chamfer-clip)}
 .brand{display:flex; align-items:center; gap:12px; margin-bottom:6px}
-.brand .logo{width:52px; height:52px; border-radius:14px; background:linear-gradient(135deg, var(--teal), #0e7490); display:flex; align-items:center; justify-content:center; flex:0 0 auto}
+.brand .logo{width:52px; height:52px; background:var(--sidebar-bg-accent); border:1px solid var(--amber); display:flex; align-items:center; justify-content:center; flex:0 0 auto; clip-path:polygon(0 0,calc(100% - 8px) 0,100% 8px,100% 100%,8px 100%,0 calc(100% - 8px))}
 .brand .logo svg{width:30px; height:30px}
-.brand h1{font-size:21px; font-weight:800; letter-spacing:.2px}
-.brand .sub{color:var(--amber); font-weight:700; font-size:13px; letter-spacing:2px}
+.brand h1{font-size:21px; font-weight:800; letter-spacing:.2px; font-family:var(--font-display)}
+.brand .sub{color:var(--amber); font-weight:700; font-size:12px; letter-spacing:2.5px; font-family:var(--font-mono)}
+.brand .sub b{color:var(--txt); font-weight:700}
 .connect-card p.lead{color:var(--mut); font-size:13.5px; margin:10px 0 18px}
 .field{margin-bottom:13px}
 .field label{display:block; font-size:13px; color:var(--mut); margin-bottom:5px; font-weight:600}
 .field input{
-  width:100%; background:#0a1424; border:1px solid var(--line); color:var(--txt);
-  border-radius:10px; padding:11px 12px; font-size:15px; outline:none; transition:border-color .15s;
+  width:100%; background:var(--bg2); border:1px solid var(--line); color:var(--txt);
+  border-radius:3px; padding:11px 12px; font-size:15px; outline:none; transition:border-color .15s, box-shadow .15s;
 }
-.field input:focus{border-color:var(--teal)}
+.field input:focus{border-color:var(--teal); box-shadow:0 0 10px rgba(51,179,176,.3)}
 .btn{
   border:1px solid var(--line); background:var(--card2); color:var(--txt);
-  border-radius:10px; padding:10px 16px; font-size:14.5px; font-weight:700; transition:filter .15s, transform .05s;
+  border-radius:3px; padding:10px 16px; font-size:14.5px; font-weight:700; transition:filter .15s, transform .05s;
+  clip-path:polygon(0 0,calc(100% - 7px) 0,100% 7px,100% 100%,7px 100%,0 calc(100% - 7px));
 }
 .btn:active{transform:scale(.98)}
-.btn.primary{background:linear-gradient(135deg, #14b8a6, #0e7490); border-color:transparent; color:#fff; width:100%; padding:13px; font-size:16px}
+.btn.primary{background:linear-gradient(135deg, var(--teal), #1f8986); border-color:transparent; color:#031211; width:100%; padding:13px; font-size:16px}
 .btn.demo{width:100%; margin-top:10px; background:transparent; border:1px dashed var(--amber); color:var(--amber)}
-.btn.danger{background:#3a1620; border-color:#5b2130; color:#fda4af}
-.btn.sm{padding:6px 12px; font-size:13px; border-radius:8px}
+.btn.danger{background:#2a1210; border-color:#5b2a21; color:#fda4af}
+.btn.sm{padding:6px 12px; font-size:13px}
 .btn:disabled{opacity:.55; cursor:wait}
-.err-box{background:#3a1620; border:1px solid #5b2130; color:#fecdd3; border-radius:10px; padding:10px 12px; font-size:13.5px; margin-top:12px; white-space:pre-wrap}
+.err-box{background:#2a1210; border:1px solid #5b2a21; color:#fecdd3; border-radius:3px; padding:10px 12px; font-size:13.5px; margin-top:12px; white-space:pre-wrap}
 .note{margin-top:14px; font-size:12.5px; color:var(--dim); text-align:center}
 
-/* ---------- app frame ---------- */
+/* ---------- app frame: sidebar + main column ---------- */
+#app{display:flex; align-items:stretch; min-height:100vh}
+aside.sidebar{
+  width:240px; flex:0 0 240px; background:var(--sidebar-bg); border-inline-end:1px solid var(--line);
+  position:sticky; top:0; height:100vh; display:flex; flex-direction:column; overflow-y:auto; z-index:35;
+}
+.sidebar-brand{padding:20px 18px 14px; border-bottom:1px solid var(--line)}
+.sidebar-brand .sbrand{font-family:var(--font-display); font-size:24px; font-weight:700; letter-spacing:2.5px; text-decoration:none; line-height:1.1; display:block}
+.brand-wesam{color:var(--amber)}
+.brand-tech{color:#fff}
+.sidebar-brand .brand-sub{font-family:var(--font-mono); font-size:10px; letter-spacing:3px; color:var(--sidebar-dim); margin-top:5px; text-transform:uppercase}
+nav.sidenav{padding:12px 10px; display:flex; flex-direction:column; gap:2px}
+nav.sidenav button{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:start;
+  background:none; border:none; color:var(--sidebar-dim); padding:9px 10px;
+  font-size:14px; font-weight:700; position:relative; border-radius:2px;
+}
+nav.sidenav button svg{width:20px; height:20px; flex:0 0 auto}
+nav.sidenav button:hover{background:rgba(255,255,255,.05); color:var(--sidebar-text)}
+nav.sidenav button.active{background:rgba(51,179,176,.12); color:#fff}
+nav.sidenav button.active::before{content:""; position:absolute; inset-inline-start:0; top:6px; bottom:6px; width:3px; background:var(--teal); box-shadow:0 0 10px rgba(51,179,176,.3)}
+.upd-dot{position:absolute; top:8px; inset-inline-end:10px; width:9px; height:9px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px rgba(226,177,95,.35)}
+.sidebar-meters{border-top:1px solid var(--line); padding:14px 18px 12px; margin-top:auto}
+.sidebar-meter{margin-bottom:10px}
+.sidebar-meter:last-child{margin-bottom:0}
+.sidebar-meter-head{display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:9px; letter-spacing:1.5px; color:var(--sidebar-dim); margin-bottom:4px}
+.sidebar-meter-head .value{color:var(--sidebar-text)}
+.sidebar-meter-track{height:4px; background:#262421; overflow:hidden}
+.sidebar-meter-track i{display:block; height:100%; background:linear-gradient(90deg, var(--teal), var(--teal-hi)); transition:width .6s ease}
+.sidebar-footer{border-top:1px solid var(--line); padding:13px 18px 16px}
+.sidebar-footer-brand{font-family:var(--font-display); font-weight:700; letter-spacing:2.5px; font-size:13px; color:var(--amber)}
+.sidebar-footer-tagline{font-family:var(--font-mono); font-size:8.5px; letter-spacing:2px; color:var(--sidebar-dim); margin-top:3px}
+#mainCol{flex:1; min-width:0; display:flex; flex-direction:column; min-height:100vh}
 header.topbar{
   position:sticky; top:0; z-index:30; backdrop-filter:blur(10px);
-  background:rgba(10,17,31,.86); border-bottom:1px solid var(--line);
+  background:hsla(30,8%,6.5%,.92); border-bottom:1px solid var(--line);
 }
-.topbar-in{max-width:1060px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:10px}
-.topbar .logo{width:38px; height:38px; border-radius:10px; background:linear-gradient(135deg, var(--teal), #0e7490); display:flex; align-items:center; justify-content:center; flex:0 0 auto}
-.topbar .logo svg{width:22px; height:22px}
+.topbar-in{max-width:1060px; margin:0 auto; padding:10px 16px; display:flex; align-items:center; gap:10px; width:100%}
 .topbar .tt{flex:1; min-width:0}
-.topbar .tt .name{font-weight:800; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.topbar .tt .deck-sub{font-family:var(--font-mono); font-size:9.5px; letter-spacing:2.5px; color:var(--dim); text-transform:uppercase}
+.topbar .tt .name{font-weight:800; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-family:var(--font-display); letter-spacing:.4px}
 .topbar .tt .meta{font-size:12px; color:var(--mut); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.dot{width:9px; height:9px; border-radius:50%; background:var(--green); box-shadow:0 0 8px var(--green); flex:0 0 auto}
-.dot.off{background:var(--red); box-shadow:0 0 8px var(--red)}
-.badge-demo{background:var(--amber); color:#231a02; font-size:11.5px; font-weight:800; border-radius:20px; padding:3px 10px; flex:0 0 auto}
-.icon-btn{background:var(--card2); border:1px solid var(--line); color:var(--mut); width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; flex:0 0 auto}
+.dot{width:9px; height:9px; border-radius:50%; background:var(--green); box-shadow:0 0 8px rgba(92,201,138,.6); flex:0 0 auto}
+.dot.off{background:var(--red); box-shadow:0 0 8px rgba(232,88,74,.6)}
+.badge-demo{background:var(--amber); color:#170f01; font-size:11.5px; font-weight:800; border-radius:2px; padding:3px 10px; flex:0 0 auto}
+.icon-btn{background:var(--card2); border:1px solid var(--line); color:var(--mut); width:38px; height:38px; border-radius:3px; display:flex; align-items:center; justify-content:center; flex:0 0 auto}
 .icon-btn svg{width:19px; height:19px}
-main{max-width:1060px; margin:0 auto; padding:16px 14px 96px}
-.view-title{font-size:19px; font-weight:800; margin:2px 2px 12px; display:flex; align-items:center; gap:8px}
-.view-title .small{font-weight:500}
-
-/* bottom nav */
-nav.bottom{
-  position:fixed; bottom:0; right:0; left:0; z-index:40;
-  background:rgba(13,22,38,.95); backdrop-filter:blur(12px); border-top:1px solid var(--line);
-  padding-bottom:env(safe-area-inset-bottom);
+main{max-width:1060px; width:100%; margin:0 auto; padding:16px 14px 30px; flex:1}
+.view-title{font-size:19px; font-weight:800; margin:2px 2px 12px; display:flex; align-items:center; gap:8px; font-family:var(--font-display); letter-spacing:.4px}
+.view-title .small{font-weight:500; font-family:var(--font-body)}
+.deck-footer{
+  max-width:1060px; width:100%; margin:0 auto; padding:14px 16px 20px; border-top:1px solid var(--line);
+  display:flex; align-items:center; gap:8px; flex-wrap:wrap; color:var(--mut); font-size:12.5px;
 }
-nav.bottom .row{max-width:1060px; margin:0 auto; display:flex}
-nav.bottom button{
-  flex:1; background:none; border:none; color:var(--dim); padding:9px 2px 8px;
-  display:flex; flex-direction:column; align-items:center; gap:3px; font-size:11.5px; font-weight:700;
-}
-nav.bottom button svg{width:22px; height:22px}
-nav.bottom button.active{color:var(--teal)}
-nav.bottom button{position:relative}
-.upd-dot{position:absolute; top:7px; inset-inline-end:9px; width:9px; height:9px; border-radius:50%; background:var(--amber); box-shadow:0 0 8px var(--amber)}
+.deck-footer .footer-sep{color:var(--dim)}
+.deck-footer .footer-version{color:var(--amber); font-family:var(--font-mono)}
+.deck-footer .footer-luci{margin-inline-start:auto; font-family:var(--font-mono); font-size:11px; letter-spacing:1.5px; color:var(--dim)}
 
 /* cards & grid */
 .grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px}
-.card{background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid var(--line); border-radius:var(--radius); padding:15px 16px}
-.card h3{font-size:13px; color:var(--mut); font-weight:700; margin-bottom:8px; display:flex; align-items:center; gap:7px}
+.card{background:linear-gradient(180deg, var(--card2), var(--card)); border:1px solid var(--line); padding:15px 16px; position:relative; clip-path:var(--chamfer-clip)}
+.card::before,.card::after{content:""; position:absolute; width:12px; height:12px; pointer-events:none}
+.card::before{border-left:2px solid #4e4a46; border-top:2px solid #4e4a46; left:-1px; top:-1px}
+.card::after{border-bottom:2px solid #4e4a46; border-right:2px solid #4e4a46; bottom:-1px; right:-1px}
+.card h3{font-size:13px; color:var(--mut); font-weight:700; margin-bottom:8px; display:flex; align-items:center; gap:7px; letter-spacing:.4px}
 .card h3 svg{width:16px; height:16px; color:var(--teal)}
-.big{font-size:26px; font-weight:800; line-height:1.2}
+.big{font-size:26px; font-weight:800; line-height:1.2; font-family:var(--font-display)}
 .mid{font-size:17px; font-weight:700}
-.bar{height:9px; background:#0a1424; border-radius:6px; overflow:hidden; margin-top:9px; border:1px solid var(--line)}
-.bar > i{display:block; height:100%; border-radius:6px; background:linear-gradient(90deg, var(--teal), var(--blue)); transition:width .6s ease}
+.bar{height:9px; background:var(--bg2); border-radius:2px; overflow:hidden; margin-top:9px; border:1px solid var(--line)}
+.bar > i{display:block; height:100%; background:linear-gradient(90deg, var(--teal), var(--blue)); transition:width .6s ease}
 .bar.warn > i{background:linear-gradient(90deg, var(--amber), #f97316)}
 .bar.bad > i{background:linear-gradient(90deg, #f97316, var(--red))}
-.kv{display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px dashed rgba(143,163,191,.14); font-size:14px}
+.kv{display:flex; justify-content:space-between; gap:10px; padding:5px 0; border-bottom:1px dashed rgba(171,165,155,.14); font-size:14px}
 .kv:last-child{border-bottom:none}
 .kv .k{color:var(--mut)}
 .kv .v{font-weight:600; text-align:left}
-.pill{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; border-radius:20px; padding:2.5px 10px}
-.pill.on{background:rgba(52,211,153,.14); color:var(--green); border:1px solid rgba(52,211,153,.4)}
-.pill.off{background:rgba(248,113,113,.12); color:var(--red); border:1px solid rgba(248,113,113,.4)}
-.pill.warn{background:rgba(251,191,36,.12); color:var(--amber); border:1px solid rgba(251,191,36,.4)}
+.pill{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:800; border-radius:2px; padding:2.5px 10px}
+.pill.on{background:rgba(92,201,138,.13); color:var(--green); border:1px solid rgba(92,201,138,.4)}
+.pill.off{background:rgba(232,88,74,.12); color:var(--red); border:1px solid rgba(232,88,74,.4)}
+.pill.warn{background:rgba(226,177,95,.12); color:var(--amber); border:1px solid rgba(226,177,95,.4)}
 .actions{display:flex; gap:8px; flex-wrap:wrap; margin-top:11px}
 canvas.chart{width:100%; height:110px; display:block; margin-top:6px}
 .legend{display:flex; gap:16px; font-size:12.5px; color:var(--mut); margin-top:4px}
-.legend i{width:10px; height:10px; border-radius:3px; display:inline-block; margin-left:5px}
+.legend i{width:10px; height:10px; border-radius:2px; display:inline-block; margin-left:5px}
 
 /* tables / lists */
 .tbl{width:100%; border-collapse:collapse; font-size:13.5px}
 .tbl th{color:var(--mut); font-weight:700; text-align:right; padding:8px 8px; border-bottom:1px solid var(--line); font-size:12.5px; white-space:nowrap}
-.tbl td{padding:9px 8px; border-bottom:1px solid rgba(31,47,77,.55); vertical-align:middle}
+.tbl td{padding:9px 8px; border-bottom:1px solid rgba(52,48,45,.55); vertical-align:middle}
 .tbl tr:last-child td{border-bottom:none}
 .scroll-x{overflow-x:auto}
-.client{display:flex; align-items:center; gap:12px; padding:11px 4px; border-bottom:1px solid rgba(31,47,77,.55)}
+.client{display:flex; align-items:center; gap:12px; padding:11px 4px; border-bottom:1px solid rgba(52,48,45,.55)}
 .client:last-child{border-bottom:none}
-.client .avatar{width:42px; height:42px; border-radius:12px; background:#0a1424; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; flex:0 0 auto; color:var(--teal)}
+.client .avatar{width:42px; height:42px; border-radius:3px; background:var(--bg2); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; flex:0 0 auto; color:var(--teal)}
 .client .avatar svg{width:21px; height:21px}
 .client .info{flex:1; min-width:0}
 .client .info .nm{font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
@@ -139,52 +172,69 @@ canvas.chart{width:100%; height:110px; display:block; margin-top:6px}
 /* toggle switch */
 .sw{position:relative; width:50px; height:28px; flex:0 0 auto; display:inline-block}
 .sw input{opacity:0; width:0; height:0}
-.sw .tr{position:absolute; inset:0; background:#0a1424; border:1px solid var(--line); border-radius:30px; transition:.2s}
+.sw .tr{position:absolute; inset:0; background:var(--bg2); border:1px solid var(--line); border-radius:30px; transition:.2s}
 .sw .tr:before{content:""; position:absolute; width:20px; height:20px; border-radius:50%; background:var(--dim); top:3px; inset-inline-start:4px; transition:.2s}
-.sw input:checked + .tr{background:rgba(45,212,191,.25); border-color:var(--teal)}
+.sw input:checked + .tr{background:rgba(51,179,176,.25); border-color:var(--teal)}
 .sw input:checked + .tr:before{transform:translateX(-21px); background:var(--teal)}
 [dir="rtl"] .sw input:checked + .tr:before{transform:translateX(21px)}
 
 /* modal + toast */
-.modal-bg{position:fixed; inset:0; background:rgba(4,8,16,.7); z-index:60; display:flex; align-items:center; justify-content:center; padding:18px}
-.modal{background:var(--card2); border:1px solid var(--line); border-radius:16px; width:100%; max-width:400px; padding:22px}
+.modal-bg{position:fixed; inset:0; background:rgba(5,4,3,.72); z-index:60; display:flex; align-items:center; justify-content:center; padding:18px}
+.modal{background:var(--card2); border:1px solid var(--line); width:100%; max-width:400px; padding:22px; clip-path:var(--chamfer-clip)}
 .modal h3{font-size:17px; margin-bottom:8px}
 .modal p{color:var(--mut); font-size:14px; margin-bottom:14px}
 .modal .row{display:flex; gap:9px; justify-content:flex-start}
-.modal input{width:100%; background:#0a1424; border:1px solid var(--line); color:var(--txt); border-radius:10px; padding:11px 12px; font-size:15px; margin-bottom:14px; outline:none}
+.modal input{width:100%; background:var(--bg2); border:1px solid var(--line); color:var(--txt); border-radius:3px; padding:11px 12px; font-size:15px; margin-bottom:14px; outline:none}
 .modal input:focus{border-color:var(--teal)}
-#toasts{position:fixed; bottom:86px; right:0; left:0; z-index:70; display:flex; flex-direction:column; align-items:center; gap:8px; pointer-events:none; padding:0 14px}
-.toast{background:#12283f; border:1px solid var(--teal); color:var(--txt); border-radius:12px; padding:10px 16px; font-size:14px; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,.5); max-width:520px; text-align:center}
-.toast.err{border-color:var(--red); background:#33161d}
+#toasts{position:fixed; bottom:20px; right:0; left:0; z-index:70; display:flex; flex-direction:column; align-items:center; gap:8px; pointer-events:none; padding:0 14px}
+.toast{background:#14201f; border:1px solid var(--teal); color:var(--txt); border-radius:3px; padding:10px 16px; font-size:14px; font-weight:600; box-shadow:0 10px 30px rgba(0,0,0,.5); max-width:520px; text-align:center}
+.toast.err{border-color:var(--red); background:#2a1210}
 .spin{width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; display:inline-block; animation:sp 0.7s linear infinite; vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .empty{color:var(--dim); text-align:center; padding:26px 10px; font-size:14px}
 .section-gap{margin-top:14px}
 /* حقول النماذج الإضافية (إصدار 1.1) */
 .field select, .field textarea{
-  width:100%; background:#0a1424; border:1px solid var(--line); color:var(--txt);
-  border-radius:10px; padding:11px 12px; font-size:15px; outline:none; transition:border-color .15s;
+  width:100%; background:var(--bg2); border:1px solid var(--line); color:var(--txt);
+  border-radius:3px; padding:11px 12px; font-size:15px; outline:none; transition:border-color .15s;
 }
 .field select:focus, .field textarea:focus{border-color:var(--teal)}
 .field input[type="file"]{padding:9px 12px; font-size:13.5px}
 .fgrid{display:grid; grid-template-columns:1fr 1fr; gap:0 12px}
 @media(max-width:600px){ .fgrid{grid-template-columns:1fr} }
 .logbox{
-  background:#050a14; border:1px solid var(--line); border-radius:10px; padding:10px 12px;
-  font-family:ui-monospace, Menlo, Consolas, monospace; font-size:11.5px; line-height:1.55;
+  background:#070605; border:1px solid var(--line); border-radius:3px; padding:10px 12px;
+  font-family:var(--font-mono); font-size:11.5px; line-height:1.55;
   max-height:320px; overflow:auto; white-space:pre-wrap; word-break:break-all;
-  color:#b7c9e2; direction:ltr; text-align:left;
+  color:#cfc8ba; direction:ltr; text-align:left;
 }
-.danger-zone{border-color:#5b2130; background:linear-gradient(180deg, #2a1219, #1d0d13)}
+.danger-zone{border-color:#5b2a21; background:linear-gradient(180deg, #241210, #180c0a)}
 .danger-zone h3{color:#fda4af}
 .days{display:flex; gap:6px; flex-wrap:wrap}
 .days label{display:inline-block}
 .days input{display:none}
-.days span{padding:6px 11px; border:1px solid var(--line); border-radius:20px; font-size:12.5px; color:var(--mut); display:inline-block; cursor:pointer; font-weight:700}
-.days input:checked + span{background:rgba(45,212,191,.18); color:var(--teal); border-color:var(--teal)}
+.days span{padding:6px 11px; border:1px solid var(--line); border-radius:2px; font-size:12.5px; color:var(--mut); display:inline-block; cursor:pointer; font-weight:700}
+.days input:checked + span{background:rgba(51,179,176,.18); color:var(--teal); border-color:var(--teal)}
 .cli-actions{display:flex; flex-direction:column; gap:6px; flex:0 0 auto}
 .cli-actions .btn{white-space:nowrap}
-.sub-sep{border-top:1px dashed rgba(143,163,191,.16); padding-top:12px; margin-top:12px}
+.sub-sep{border-top:1px dashed rgba(171,165,155,.16); padding-top:12px; margin-top:12px}
+
+/* ---------- responsive: sidebar → top bar (مثل mobile.css في الثيم) ---------- */
+@media screen and (max-width: 854px){
+  #app{flex-direction:column}
+  aside.sidebar{position:static; width:auto; flex:none; height:auto; overflow:visible; border-inline-end:none; border-bottom:1px solid var(--line)}
+  .sidebar-brand{padding:14px 16px 10px; text-align:center; border-bottom:none}
+  .sidebar-brand .sbrand{font-size:20px}
+  nav.sidenav{flex-direction:row; flex-wrap:wrap; justify-content:center; padding:6px 8px 12px; gap:4px}
+  nav.sidenav button{width:auto; padding:7px 11px; font-size:13px}
+  nav.sidenav button.active::before{inset-inline-start:8px; inset-inline-end:8px; top:auto; bottom:2px; width:auto; height:3px}
+  .sidebar-meters{display:none}
+  .sidebar-footer{display:none}
+  main{padding-bottom:24px}
+}
+@media (prefers-reduced-motion: reduce){
+  *,::before,::after{animation-duration:.01ms !important; transition-duration:.01ms !important}
+}
 </style>
 </head>
 <body>
@@ -198,7 +248,7 @@ canvas.chart{width:100%; height:110px; display:block; margin-top:6px}
       </div>
       <div>
         <h1>لوحة تحكم الراوتر</h1>
-        <div class="sub">WESAM TECH</div>
+        <div class="sub">WESAMTECH · COMMAND DECK</div>
       </div>
     </div>
     <p class="lead">تحكم كامل براوتر OpenWrt من مكان واحد: الحالة، الأجهزة المتصلة، الواي فاي، الشبكة والنظام — عبر واجهة ubus الرسمية.</p>
@@ -225,57 +275,58 @@ canvas.chart{width:100%; height:110px; display:block; margin-top:6px}
 
 <!-- ================= التطبيق ================= -->
 <div id="app" class="hidden">
-  <header class="topbar">
-    <div class="topbar-in">
-      <div class="logo">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="#fff"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/></svg>
-      </div>
-      <div class="tt">
-        <div class="name" id="tbName">الراوتر</div>
-        <div class="meta ltr" id="tbMeta">—</div>
-      </div>
-      <span id="demoBadge" class="badge-demo hidden">وضع تجريبي</span>
-      <span class="dot" id="connDot" title="متصل"></span>
-      <button class="icon-btn" id="refreshBtn" title="تحديث">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-      </button>
-      <button class="icon-btn" id="logoutBtn" title="قطع الاتصال">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-      </button>
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="sbrand"><span class="brand-wesam">WESAM</span><span class="brand-tech">TECH</span></span>
+      <div class="brand-sub">WESAMTECH · Command Deck</div>
     </div>
-  </header>
-
-  <main id="viewRoot"></main>
-
-  <nav class="bottom">
-    <div class="row" id="navRow">
-      <button data-view="dashboard" class="active">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
-        الرئيسية
-      </button>
-      <button data-view="clients">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="13" height="10" rx="2"/><path d="M6 20h7"/><rect x="17" y="9" width="5" height="11" rx="1.5"/></svg>
-        الأجهزة
-      </button>
-      <button data-view="wifi">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/></svg>
-        الواي فاي
-      </button>
-      <button data-view="network">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>
-        الشبكة
-      </button>
-      <button data-view="system">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>
-        النظام
-      </button>
-      <button data-view="updates">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v11"/><path d="M6 9l6 6 6-6"/><path d="M4 21h16"/></svg>
-        التحديثات
-        <span class="upd-dot hidden" id="updDot"></span>
-      </button>
+    <nav class="sidenav" id="navRow"></nav>
+    <div class="sidebar-meters">
+      <div class="sidebar-meter">
+        <div class="sidebar-meter-head"><span>CPU</span><span class="value" id="smCpuV">—</span></div>
+        <div class="sidebar-meter-track"><i id="smCpu" style="width:0%"></i></div>
+      </div>
+      <div class="sidebar-meter">
+        <div class="sidebar-meter-head"><span>MEMORY</span><span class="value" id="smMemV">—</span></div>
+        <div class="sidebar-meter-track"><i id="smMem" style="width:0%"></i></div>
+      </div>
     </div>
-  </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-footer-brand">WESAMTECH</div>
+      <div class="sidebar-footer-tagline">ORIGINAL. POWERFUL. DIFFERENT.</div>
+    </div>
+  </aside>
+
+  <div id="mainCol">
+    <header class="topbar">
+      <div class="topbar-in">
+        <div class="tt">
+          <div class="deck-sub">WESAMTECH · COMMAND DECK</div>
+          <div class="name" id="tbName">الراوتر</div>
+          <div class="meta ltr" id="tbMeta">—</div>
+        </div>
+        <span id="demoBadge" class="badge-demo hidden">وضع تجريبي</span>
+        <span class="dot" id="connDot" title="متصل"></span>
+        <button class="icon-btn" id="refreshBtn" title="تحديث">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+        </button>
+        <button class="icon-btn" id="logoutBtn" title="قطع الاتصال">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="viewRoot"></main>
+
+    <footer class="deck-footer">
+      <span>Wesamtech Command Deck</span>
+      <span class="footer-sep">|</span>
+      <span class="footer-version" id="footVer">V1.2.0</span>
+      <span class="footer-sep">|</span>
+      <span>Original. Powerful. Different.</span>
+      <span class="footer-luci"><span>Powered by WESAMTECH</span></span>
+    </footer>
+  </div>
 </div>
 
 <div id="modalRoot"></div>
@@ -350,8 +401,9 @@ function promptModal(title, text, placeholder){
 <script>
 "use strict";
 /* ---------------- إصدار التطبيق والتحديثات ---------------- */
-const APP_VERSION = "1.1.0";
+const APP_VERSION = "1.2.0";
 const UPDATE_MANIFEST_URL = "https://raw.githubusercontent.com/w2s4m/router-control-app/main/version.json";
+const _fv = $("#footVer"); if(_fv) _fv.textContent = "V"+APP_VERSION;
 
 /* ---------------- الحالة العامة ---------------- */
 const S = {
@@ -368,6 +420,8 @@ const S = {
   update: null,          // {state:'idle'|'checking'|'uptodate'|'available'|'error', latest, notes, manifest}
   updBusy: false,
   updAutoDone: false,
+  caps: null,            // قدرات الراوتر المكتشفة (probeCaps) — null = لم يُفحص بعد
+  nlbwLoading: false, mountsLoading: false,
   cfg: {}, cfgLoading: {},
   cron: null, cronLoading: false,
   editing: false,
@@ -643,6 +697,7 @@ const Mock = (() => {
       lan:{".type":"interface", ".name":"lan", proto:"static", ipaddr:"192.168.1.1", netmask:"255.255.255.0", device:"br-lan"},
       wan:{".type":"interface", ".name":"wan", proto:"dhcp", device:"eth0"},
       wan6:{".type":"interface", ".name":"wan6", proto:"dhcpv6", device:"eth0"},
+      wg0:{".type":"interface", ".name":"wg0", proto:"wireguard", listen_port:"51820"},
     },
     dhcp: {
       dnsmasq:{".type":"dnsmasq", ".name":"dnsmasq", domainneeded:"1", localise_queries:"1", rebind_protection:"1"},
@@ -672,7 +727,29 @@ const Mock = (() => {
     sqm: {
       eth1:{".type":"queue", ".name":"eth1", enabled:"0", interface:"eth0", download:"0", upload:"0", script:"piece_of_cake.qos", linklayer:"none"},
     },
-    /* qos غير موجود عمدًا في التجريبي: تظهر رسالة «ثبّت qos-scripts» */
+    /* قدرات كاملة في التجريبي (1.2): الراوتر التجريبي يعلن كل الأقسام */
+    qos: {
+      wan:{".type":"interface", ".name":"wan", interface:"eth0", download:"90", upload:"90", enabled:"0"},
+      Priority:{".type":"class", ".name":"Priority", packetsize:"250", packetdelay:"5", avgrate:"70", priority:"40"},
+      Normal:{".type":"class", ".name":"Normal", packetsize:"1500", packetdelay:"50", avgrate:"10", priority:"30"},
+      cls1:{".type":"classify", ".name":"cls1", target:"Priority", srchost:"192.168.1.110"},
+    },
+    pppoe: {
+      srv:{".type":"server", ".name":"srv", enabled:"1", interface:"br-lan", ac_name:"WESAM", localip:"10.0.0.1", firstremoteip:"10.0.0.10", maxsessionsperpeer:"1"},
+    },
+    chilli: {
+      chilli:{".type":"chilli", ".name":"chilli", disabled:"0", dhcpif:"br-lan", uamserver:"http://192.168.1.1:3990/www/login.chi", radiusserver1:"127.0.0.1", radiussecret:"demo-secret", dns1:"8.8.8.8"},
+    },
+    nlbwmon: {
+      nlbwmon:{".type":"nlbwmon", ".name":"nlbwmon", database_directory:"/var/lib/nlbwmon", database_interval:"30s", commit_interval:"24h", refresh_interval:"30s"},
+    },
+    openvpn: {
+      client1:{".type":"openvpn", ".name":"client1", enabled:"0", config:"/etc/openvpn/client1.ovpn"},
+    },
+    fstab: {
+      global:{".type":"global", ".name":"global", anon_swap:"0", anon_mount:"0", auto_swap:"1", auto_mount:"1", delay_root:"5", check_fs:"0"},
+      usb:{".type":"mount", ".name":"usb", uuid:"5b9a-demo-uuid", target:"/mnt/usb", enabled:"1", fstype:"ext4"},
+    },
   };
   function uciErr(msg){ const e = new Error(msg); e.ubusStatus = 4; return e; }
   function uciOp(method, p){
@@ -742,6 +819,8 @@ const Mock = (() => {
   /* ---------- نظام ملفات افتراضي (file object) ---------- */
   const vfs = {};
   function vfsSeed(path){
+    if(path === "/proc/mounts" && vfs[path] === undefined)
+      vfs[path] = strToB64("proc /proc proc rw,nosuid,nodev,noexec,relatime 0 0\n/dev/root /rom squashfs ro,relatime 0 0\ntmpfs /dev/shm tmpfs rw,nosuid,nodev,noexec,relatime 0 0\n/dev/mtdblock7 /overlay jffs2 rw,relatime 0 0\noverlayfs:/overlay / overlay rw,relatime 0 0\n/dev/sda1 /mnt/usb ext4 rw,relatime 0 0\n");
     if(path === "/etc/crontabs/root" && vfs[path] === undefined)
       vfs[path] = strToB64("# /etc/crontabs/root — مهام مجدولة\n*/30 * * * * /usr/bin/logger -t wesam heartbeat\n");
     return vfs[path];
@@ -806,6 +885,8 @@ const Mock = (() => {
           uptime: st.wanUp? baseUptime-3200 : 0, device:"eth0", l3_device:"eth0",
           "ipv4-address": wanAddr, route: wanRoute, dns_server: wanDns, data:{} },
         { interface:"wan6", up:false, pending:false, available:true, autostart:true, proto:"dhcpv6", uptime:0, device:"eth0", "ipv6-address":[] },
+        { interface:"wg0", up:true, pending:false, available:true, autostart:true, proto:"wireguard", uptime: baseUptime-5000, device:"wg0", l3_device:"wg0",
+          "ipv4-address":[{address:"10.9.0.1", mask:24}] },
       ]};
     }
     if(object === "network.device" && method === "status"){
@@ -892,6 +973,14 @@ const Mock = (() => {
       }
       return { code: 0 };
     }
+    if(object === "nlbwmon" && method === "dump")
+      return { columns:["Family","Protocol","Port","MAC","IP","RX Bytes","TX Bytes"],
+        data:[
+          [4,"tcp",443,"8C:3B:AD:77:01:D4","192.168.1.110", 812444000, 98112000],
+          [4,"udp",53,"A4:83:E7:11:22:01","192.168.1.105", 402991000, 51300000],
+          [4,"tcp",80,"3C:7A:9F:44:10:9B","192.168.1.120", 655010000, 88400000],
+          [4,"tcp",443,"D8:CB:8A:20:FE:77","192.168.1.130", 96120000, 12800000],
+        ]};
     if(object === "luci-rpc" && method === "getDHCPLeases")
       return { dhcp_leases: leases.map(l=>({...l})), dhcp6_leases: [] };
     if(object === "luci-rpc" && method === "getHostHints")
@@ -1034,6 +1123,7 @@ const ICON = {
   users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.2 3.4-5 6.5-5s5.7 1.8 6.5 5"/><path d="M16 5a3.5 3.5 0 0 1 0 6.6M17.5 15.4c2 .6 3.5 2 4 4.6"/></svg>',
   dev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="13" height="10" rx="2"/><path d="M6 20h7"/></svg>',
   cable:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 2v6M15 2v6M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v6"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
 };
 function barClass(p){ return p>=90? "bar bad" : p>=70? "bar warn" : "bar"; }
 function pill(on, onTxt, offTxt){ return '<span class="pill '+(on?"on":"off")+'">'+(on?onTxt:offTxt)+'</span>'; }
@@ -1054,12 +1144,21 @@ function render(){
     $("#tbName").textContent = (b.hostname||"الراوتر") + (b.model? " — "+b.model : "");
     $("#tbMeta").textContent = (S.mode==="demo"? "demo" : S.ip) + (rel.version? "  •  OpenWrt "+rel.version : "");
   }
+  if(S.caps && !NAV_ITEMS.some(it=> it.view===S.view && (!it.cap || S.caps[it.cap]))) S.view = "dashboard";
+  updateMeters(d);
   if(S.view==="updates"){ root.innerHTML = vUpdates(); bindViewActions(); return; }
   if(!d) return;
   if(S.view==="dashboard") root.innerHTML = vDashboard(d);
   else if(S.view==="clients") root.innerHTML = vClients(d);
   else if(S.view==="wifi") root.innerHTML = vWifi(d);
   else if(S.view==="network") root.innerHTML = vNetwork(d);
+  else if(S.view==="firewall") root.innerHTML = vFirewall(d);
+  else if(S.view==="hotspot") root.innerHTML = vHotspot(d);
+  else if(S.view==="pppoe") root.innerHTML = vPppoe(d);
+  else if(S.view==="traffic") root.innerHTML = vTraffic(d);
+  else if(S.view==="qos") root.innerHTML = vQos(d);
+  else if(S.view==="vpn") root.innerHTML = vVpn(d);
+  else if(S.view==="storage") root.innerHTML = vStorage(d);
   else if(S.view==="system") root.innerHTML = vSystem(d);
   bindViewActions();
   if(S.view==="dashboard") drawChart();
@@ -1106,6 +1205,10 @@ function bindViewActions(){
       else if(act==="sqm-save") sqmSave(el.dataset.section);
       else if(act==="qos-add") qosAdd();
       else if(act==="qos-del") qosDel(el.dataset.section);
+      /* ----- إجراءات الإصدار 1.2 ----- */
+      else if(act==="chilli-save") chilliSave();
+      else if(act==="pppoe-save") pppoeSave();
+      else if(act==="nlbw-refresh"){ S.x.nlbw = undefined; ensureNlbw(); render(); }
     });
   });
   $$("[data-wifi-toggle]").forEach(el=>{
@@ -1134,6 +1237,132 @@ function bindViewActions(){
     el.addEventListener("input", ()=>{ S.editing = true; });
     el.addEventListener("change", ()=>{ S.editing = true; });
   });
+}
+
+/* =====================================================================
+   الإصدار 1.2.0 — تنقّل ديناميكي حسب قدرات الراوتر:
+   بعد تسجيل الدخول تُفحص إمكانيات الراوتر فعليًا (قائمة كائنات ubus +
+   وجود إعدادات uci + الراديوهات) ولا تُبنى في القائمة إلا الأقسام التي
+   يملك الراوتر دعامتها فعلًا. فشل الفحص = الأقسام الأساسية فقط.
+   ===================================================================== */
+const NAV_ITEMS = [
+  { view:"dashboard", label:"الرئيسية", cap:null,
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>' },
+  { view:"clients", label:"الأجهزة", cap:null,
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="13" height="10" rx="2"/><path d="M6 20h7"/><rect x="17" y="9" width="5" height="11" rx="1.5"/></svg>' },
+  { view:"wifi", label:"الواي فاي", cap:"wifi",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/></svg>' },
+  { view:"network", label:"الشبكة", cap:null,
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a15 15 0 0 1 0 18"/><path d="M12 3a15 15 0 0 0 0 18"/></svg>' },
+  { view:"firewall", label:"الجدار الناري", cap:"firewall",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg>' },
+  { view:"hotspot", label:"الهوت سبوت", cap:"hotspot",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>' },
+  { view:"pppoe", label:"خادم PPPoE", cap:"pppoe",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 6.5h.01M6 17.5h.01"/></svg>' },
+  { view:"traffic", label:"حركة البيانات", cap:"traffic",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M8 17v-6M13 17V7M18 17v-9"/></svg>' },
+  { view:"qos", label:"حدود السرعة QoS", cap:"qos",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 14l4-5"/><path d="M4.6 19a9 9 0 1 1 14.8 0"/></svg>' },
+  { view:"vpn", label:"VPN", cap:"vpn",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg>' },
+  { view:"storage", label:"التخزين", cap:"usb",
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>' },
+  { view:"system", label:"النظام", cap:null,
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>' },
+  { view:"updates", label:"التحديثات", cap:null, dot:true,
+    icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v11"/><path d="M6 9l6 6 6-6"/><path d="M4 21h16"/></svg>' },
+];
+/* هل القدرة مفعّلة؟ قبل انتهاء الفحص (caps=null) الجواب «لا» — أمانًا */
+function capOn(name){ return !!(S.caps && S.caps[name]); }
+function buildNav(){
+  const row = $("#navRow"); if(!row) return;
+  row.innerHTML = NAV_ITEMS.filter(it=> !it.cap || capOn(it.cap)).map(it=>
+    '<button data-view="'+it.view+'"'+(S.view===it.view? ' class="active"' : '')+'>'+it.icon+
+    '<span>'+it.label+'</span>'+(it.dot? '<span class="upd-dot hidden" id="updDot"></span>' : '')+'</button>'
+  ).join("");
+  updateUpdBadge();
+}
+/* قائمة كائنات ubus المسجّلة على الراوتر (JSON-RPC method "list") */
+async function rpcListObjects(){
+  if(S.mode === "demo") return null;
+  try{
+    const url = "http://" + S.ip + "/ubus";
+    const id = ++S.rpcId;
+    const bodyStr = JSON.stringify({jsonrpc:"2.0", id, method:"list", params:[S.session]});
+    const r = await httpPost(url, bodyStr, id);
+    if(r.status < 200 || r.status >= 300) return null;
+    const j = JSON.parse(r.text);
+    return (j && j.result && typeof j.result === "object")? Object.keys(j.result) : null;
+  }catch(e){ return null; }
+}
+/* فحص قدرات الراوتر وبناء التنقّل على أساسها — يُستدعى بعد كل اتصال */
+async function probeCaps(){
+  if(S.mode === "demo"){
+    // الراوتر التجريبي يعلن المجموعة الكاملة من القدرات
+    S.caps = { wifi:true, firewall:true, hotspot:true, pppoe:true, traffic:true, qos:true, vpn:true, usb:true };
+    buildNav();
+    return;
+  }
+  const caps = { wifi:false, firewall:false, hotspot:false, pppoe:false, traffic:false, qos:false, vpn:false, usb:false };
+  try{
+    const [objs, wireless, fw, sqm, qos, pppoe, chilli, nlbw, ovpn, fstab, net] = await Promise.all([
+      rpcListObjects(),
+      ubusTry("uci","get",{config:"wireless"}),
+      ubusTry("uci","get",{config:"firewall"}),
+      ubusTry("uci","get",{config:"sqm"}),
+      ubusTry("uci","get",{config:"qos"}),
+      ubusTry("uci","get",{config:"pppoe"}),
+      ubusTry("uci","get",{config:"chilli"}),
+      ubusTry("uci","get",{config:"nlbwmon"}),
+      ubusTry("uci","get",{config:"openvpn"}),
+      ubusTry("uci","get",{config:"fstab"}),
+      ubusTry("uci","get",{config:"network"}),
+    ]);
+    const has = v => !!(v && v.values && Object.keys(v.values).length > 0);
+    const objSet = new Set(objs || []);
+    caps.wifi = (has(wireless) && Object.values(wireless.values).some(v=> v && v[".type"]==="wifi-device")) || objSet.has("iwinfo");
+    caps.firewall = has(fw);
+    caps.qos = has(sqm) || has(qos);
+    caps.pppoe = has(pppoe);
+    caps.hotspot = has(chilli);
+    caps.traffic = has(nlbw) || objSet.has("nlbwmon");
+    let vpn = has(ovpn);
+    if(!vpn && has(net))
+      vpn = Object.values(net.values).some(v=> v && (v.proto==="wireguard" || v.proto==="openvpn" || /^wireguard_/.test(v[".type"]||"")));
+    caps.vpn = vpn;
+    caps.usb = has(fstab);
+  }catch(e){ /* فشل الفحص بالكامل: تبقى الأقسام الأساسية فقط */ }
+  S.caps = caps;
+  buildNav();
+  if(!NAV_ITEMS.some(it=> it.view===S.view && (!it.cap || caps[it.cap]))) S.view = "dashboard";
+  render();
+}
+/* عدّادا الشريط الجانبي (حمل المعالج والذاكرة) */
+function updateMeters(d){
+  const info = (d && d.info) || {};
+  const load = info.load? loadAvg(info.load[0]) : null;
+  const loadPct = load==null? 0 : Math.min(100, Math.round(load/2*100));
+  const mem = info.memory || {};
+  const memUsed = (mem.total!=null)? (mem.total - (mem.free||0) - (mem.buffered||0) - (mem.cached||0)) : null;
+  const memPct = mem.total? Math.round(memUsed/mem.total*100) : 0;
+  const c = $("#smCpu"), cv = $("#smCpuV"), m = $("#smMem"), mv = $("#smMemV");
+  if(c) c.style.width = loadPct+"%";
+  if(cv) cv.textContent = load==null? "—" : loadPct+"%";
+  if(m) m.style.width = memPct+"%";
+  if(mv) mv.textContent = mem.total? memPct+"%" : "—";
+}
+
+/* ---------- الجدار الناري (قسم مستقل منذ 1.2) ---------- */
+function vFirewall(d){
+  return '<div class="view-title">الجدار الناري <span class="small">— تحويل المنافذ والقواعد</span></div>' +
+    secPortFwd() + secFwRules();
+}
+
+/* ---------- حدود السرعة QoS (قسم مستقل منذ 1.2) ---------- */
+function vQos(d){
+  return '<div class="view-title">حدود السرعة والأولويات <span class="small">— QoS / SQM</span></div>' +
+    secQos();
 }
 
 /* ---------- الرئيسية ---------- */
@@ -1195,11 +1424,11 @@ function vDashboard(d){
     '<canvas class="chart" id="chart"></canvas>'+
     '<div class="legend"><span><i style="background:var(--green)"></i>تنزيل</span><span><i style="background:var(--amber)"></i>رفع</span></div></div>';
   // الواي فاي والأجهزة
-  h += '<div class="card"><h3>'+ICON.wifi+' الواي فاي</h3>';
+  if(capOn("wifi")){ h += '<div class="card"><h3>'+ICON.wifi+' الواي فاي</h3>';
   if(d.ssids.length===0) h += '<div class="empty">لا توجد شبكات مقروءة</div>';
   for(const s of d.ssids)
     h += '<div class="kv"><span class="k">'+esc(s.ssid)+'</span><span class="v">'+pill(!s.disabled, s.stations+" متصل", "موقوفة")+'</span></div>';
-  h += '<div class="kv"><span class="k">إجمالي المتصلين لاسلكيًا</span><span class="v ltr">'+totalStations+'</span></div></div>';
+  h += '<div class="kv"><span class="k">إجمالي المتصلين لاسلكيًا</span><span class="v ltr">'+totalStations+'</span></div></div>'; }
   h += '<div class="card"><h3>'+ICON.users+' الأجهزة على الشبكة</h3>'+
     '<div class="big ltr">'+d.clients.length+'</div>'+
     '<div class="small">جهاز معروف من عقود DHCP ومحطات الواي فاي</div>'+
@@ -1316,7 +1545,7 @@ function vNetwork(d){
   }
   h += '</table></div></div>'+
     '<p class="small" style="margin-top:10px">إيقاف واجهة LAN أو الواجهة التي تتصل منها قد يقطع وصولك للوحة — استخدم الإيقاف بحذر.</p>';
-  h += secLanDhcp() + secWanCfg() + secPortFwd() + secFwRules();
+  h += secLanDhcp() + secWanCfg();
   return h;
 }
 
@@ -1346,7 +1575,7 @@ function vSystem(d){
   h += '<div class="card section-gap"><h3>'+ICON.globe+' التطبيق</h3>'+
     '<div class="kv"><span class="k">إصدار التطبيق</span><span class="v ltr">v'+APP_VERSION+'</span></div>'+
     '<div class="kv"><span class="k">التحديثات</span><span class="v">من قسم «التحديثات» بالأسفل</span></div></div>';
-  h += secLogs() + secSchedReboot() + secBackup() + secQos();
+  h += secLogs() + secSchedReboot() + secBackup();
   return h;
 }
 
@@ -1408,6 +1637,8 @@ function startApp(){
   $("#connectScreen").classList.add("hidden");
   $("#app").classList.remove("hidden");
   $("#demoBadge").classList.toggle("hidden", S.mode!=="demo");
+  buildNav();
+  probeCaps();
   if(!S.updAutoDone){ S.updAutoDone = true; checkUpdates(false); }
   refresh(true);
   clearInterval(S.timer);
@@ -1416,7 +1647,7 @@ function startApp(){
 }
 function stopApp(){
   clearInterval(S.timer); S.timer=null; S.mode=null; S.data=null;
-  S.session = ZERO_SESSION; S.trafficHist = []; S.lastWanBytes = null;
+  S.session = ZERO_SESSION; S.trafficHist = []; S.lastWanBytes = null; S.caps = null;
   $("#app").classList.add("hidden");
   $("#connectScreen").classList.remove("hidden");
 }
@@ -2265,6 +2496,228 @@ async function fwGo(){
     /* غالبًا ينقطع الرد لأن الراوتر بدأ الترقية فعليًا */
     toast("تم إرسال أمر الترقية — سينقطع الاتصال مؤقتًا أثناء التثبيت");
   }
+}
+
+/* =====================================================================
+   أقسام الإصدار 1.2.0 الجديدة — تظهر فقط عندما توجد دعامتها على الراوتر
+   (يتحكم بذلك probeCaps): هوت سبوت CoovaChilli • خادم PPPoE •
+   حركة البيانات nlbwmon • واجهات VPN • التخزين وUSB
+   ===================================================================== */
+
+/* ---------------- الهوت سبوت (CoovaChilli) ---------------- */
+function vHotspot(d){
+  return '<div class="view-title">الهوت سبوت <span class="small">— بوابة CoovaChilli</span></div>' + secHotspot();
+}
+function secHotspot(){
+  ensureCfg("chilli");
+  const ch = S.cfg.chilli;
+  let inner;
+  if(ch===undefined) inner = secLoading();
+  else if(!ch) inner = secNA("تعذّرت قراءة إعدادات CoovaChilli");
+  else{
+    const secName = Object.keys(ch).find(k=> ch[k][".type"]==="chilli") || Object.keys(ch)[0];
+    const v = ch[secName] || {};
+    S.x.chilliSec = secName;
+    inner =
+      '<div class="kv"><span class="k">الحالة</span><span class="v">'+pill(v.disabled!=="1","مفعّل","موقوف")+'</span></div>'+
+      '<div class="kv"><span class="k">واجهة الشبكة (DHCP)</span><span class="v ltr">'+esc(v.dhcpif||DASH)+'</span></div>'+
+      '<div class="kv"><span class="k">خادم RADIUS</span><span class="v ltr">'+esc(v.radiusserver1||DASH)+'</span></div>'+
+      '<div class="kv"><span class="k">بوابة الدخول (UAM)</span><span class="v ltr">'+esc(v.uamserver||DASH)+'</span></div>'+
+      '<div class="sub-sep"><div class="mid" style="margin-bottom:8px">الإعدادات</div>'+
+      fldSwitch("f-chilli-on", "تفعيل الهوت سبوت", v.disabled!=="1")+
+      fld("f-chilli-if", "واجهة الشبكة", v.dhcpif || "")+
+      fld("f-chilli-uam", "رابط بوابة الدخول UAM Server", v.uamserver || "")+
+      fld("f-chilli-rad", "خادم RADIUS الأساسي", v.radiusserver1 || "")+
+      fld("f-chilli-secret", "سرّ RADIUS المشترك", v.radiussecret || "", {type:"password"})+
+      fld("f-chilli-dns", "خادم DNS الأول", v.dns1 || "")+
+      saveRow("chilli-save", "حفظ وتطبيق إعدادات الهوت سبوت")+'</div>';
+  }
+  return cardWrap("بوابة الهوت سبوت (CoovaChilli)", ICON.wifi, inner);
+}
+async function chilliSave(){
+  const sec = S.x.chilliSec;
+  if(!sec){ toast("تعذّر تحديد قسم إعدادات الهوت سبوت", true); return; }
+  try{
+    await ubusCall("uci","set",{config:"chilli", section:sec, values:{
+      disabled: chk("f-chilli-on")? "0":"1",
+      dhcpif: val("f-chilli-if"), uamserver: val("f-chilli-uam"),
+      radiusserver1: val("f-chilli-rad"), radiussecret: val("f-chilli-secret"),
+      dns1: val("f-chilli-dns") }});
+    await ubusCall("uci","commit",{config:"chilli"});
+    await ubusTry("file","exec",{command:"/etc/init.d/chilli", params:["restart"]});
+    invalidateCfg("chilli");
+    S.editing = false;
+    toast("تم حفظ إعدادات الهوت سبوت وتطبيقها");
+    render();
+  }catch(e){ toast("فشل الحفظ: "+e.message, true); }
+}
+
+/* ---------------- خادم PPPoE (rp-pppoe) ---------------- */
+function vPppoe(d){
+  return '<div class="view-title">خادم PPPoE <span class="small">— rp-pppoe-server</span></div>' + secPppoe();
+}
+function secPppoe(){
+  ensureCfg("pppoe");
+  const pp = S.cfg.pppoe;
+  let inner;
+  if(pp===undefined) inner = secLoading();
+  else if(!pp) inner = secNA("تعذّرت قراءة إعدادات خادم PPPoE");
+  else{
+    const secName = Object.keys(pp).find(k=> pp[k][".type"]==="server");
+    if(!secName){
+      inner = '<div class="empty">لا يوجد قسم خادم (server) في إعدادات pppoe بعد — أنشئه أول مرة من LuCI أو الطرفية</div>';
+    }else{
+      const v = pp[secName];
+      S.x.pppoeSec = secName;
+      const en = v.enabled==="1" || v.enable==="1";
+      inner =
+        '<div class="kv"><span class="k">الحالة</span><span class="v">'+pill(en,"مفعّل","موقوف")+'</span></div>'+
+        '<div class="kv"><span class="k">الواجهة</span><span class="v ltr">'+esc(v.interface||DASH)+'</span></div>'+
+        '<div class="kv"><span class="k">اسم نقطة الوصول (AC)</span><span class="v ltr">'+esc(v.ac_name||DASH)+'</span></div>'+
+        '<div class="sub-sep"><div class="mid" style="margin-bottom:8px">الإعدادات</div>'+
+        fldSwitch("f-pppoe-on", "تفعيل خادم PPPoE", en)+
+        fld("f-pppoe-if", "واجهة تقديم الخدمة", v.interface || "")+
+        fld("f-pppoe-ac", "اسم نقطة الوصول (AC Name)", v.ac_name || "")+
+        '<div class="fgrid">'+
+          fld("f-pppoe-local", "عنوان الخادم المحلي (Local IP)", v.localip || "")+
+          fld("f-pppoe-first", "أول عنوان للمشتركين (First Remote IP)", v.firstremoteip || "")+
+        '</div>'+
+        fld("f-pppoe-max", "أقصى جلسات لكل مشترك", v.maxsessionsperpeer || "1", {type:"number"})+
+        saveRow("pppoe-save", "حفظ وتطبيق إعدادات الخادم")+'</div>';
+    }
+  }
+  return cardWrap("خادم PPPoE (rp-pppoe)", ICON.cable, inner);
+}
+async function pppoeSave(){
+  const sec = S.x.pppoeSec;
+  if(!sec){ toast("تعذّر تحديد قسم الخادم", true); return; }
+  try{
+    await ubusCall("uci","set",{config:"pppoe", section:sec, values:{
+      enabled: chk("f-pppoe-on")? "1":"0",
+      interface: val("f-pppoe-if"), ac_name: val("f-pppoe-ac"),
+      localip: val("f-pppoe-local"), firstremoteip: val("f-pppoe-first"),
+      maxsessionsperpeer: val("f-pppoe-max") || "1" }});
+    await ubusCall("uci","commit",{config:"pppoe"});
+    await ubusTry("file","exec",{command:"/etc/init.d/rp-pppoe-server", params:["restart"]});
+    invalidateCfg("pppoe");
+    S.editing = false;
+    toast("تم حفظ إعدادات خادم PPPoE وتطبيقها");
+    render();
+  }catch(e){ toast("فشل الحفظ: "+e.message, true); }
+}
+
+/* ---------------- حركة البيانات (nlbwmon) ---------------- */
+function ensureNlbw(){
+  if(S.x.nlbw !== undefined || S.nlbwLoading) return;
+  S.nlbwLoading = true;
+  ubusTry("nlbwmon","dump",{}).then(r=>{
+    S.x.nlbw = r || false;
+    S.nlbwLoading = false;
+    if(S.view==="traffic") render();
+  });
+}
+function nlbwRows(r){
+  if(!r) return [];
+  let rows = [];
+  if(Array.isArray(r)) rows = r;
+  else if(Array.isArray(r.data)){
+    if(r.data.length && Array.isArray(r.data[0]) && Array.isArray(r.columns)){
+      const cols = r.columns.map(c=> String(c).toLowerCase().replace(/[^a-z0-9]/g,""));
+      rows = r.data.map(a=>{ const o = {}; cols.forEach((c,i)=>{ o[c] = a[i]; }); return o; });
+    }else rows = r.data;
+  }
+  const num = v => { const n = Number(v); return isNaN(n)? 0 : n; };
+  return rows.map(o=>({
+    ip: o.ip || o.host || o.address || "",
+    mac: o.mac || "",
+    rx: num(o.rx_bytes!=null? o.rx_bytes : (o.rxbytes!=null? o.rxbytes : (o.rx!=null? o.rx : o.download))),
+    tx: num(o.tx_bytes!=null? o.tx_bytes : (o.txbytes!=null? o.txbytes : (o.tx!=null? o.tx : o.upload))),
+  })).filter(x=> x.ip || x.mac);
+}
+function vTraffic(d){
+  ensureNlbw();
+  const r = S.x.nlbw;
+  let inner;
+  if(r===undefined) inner = secLoading();
+  else if(r===false) inner = secNA("تعذّرت قراءة بيانات nlbwmon من الراوتر");
+  else{
+    const rows = nlbwRows(r).sort((a,b)=> (b.rx+b.tx)-(a.rx+b.tx));
+    inner = rows.length?
+      '<div class="scroll-x"><table class="tbl"><tr><th>الجهاز (IP)</th><th>MAC</th><th>تنزيل</th><th>رفع</th><th>المجموع</th></tr>'+
+      rows.map(x=> '<tr><td class="ltr"><b>'+esc(x.ip||DASH)+'</b></td><td class="ltr">'+esc(x.mac||DASH)+'</td>'+
+        '<td class="ltr">'+fmtBytes(x.rx)+'</td><td class="ltr">'+fmtBytes(x.tx)+'</td><td class="ltr">'+fmtBytes(x.rx+x.tx)+'</td></tr>').join("")+
+      '</table></div>'
+      : '<div class="empty">لا توجد بيانات استخدام بعد — nlbwmon يجمّع البيانات دوريًا، عُد بعد قليل</div>';
+    inner += '<div class="actions"><button class="btn sm" data-act="nlbw-refresh">تحديث البيانات</button></div>';
+  }
+  return '<div class="view-title">حركة البيانات <span class="small">— استخدام كل جهاز (nlbwmon)</span></div>' +
+    cardWrap("استخدام الشبكة حسب الجهاز", ICON.globe, inner);
+}
+
+/* ---------------- الشبكات الافتراضية (VPN) ---------------- */
+function vVpn(d){
+  ensureCfg("openvpn"); ensureCfg("network");
+  let h = '<div class="view-title">الشبكات الافتراضية VPN <span class="small">— WireGuard / OpenVPN</span></div>';
+  const vpnIfs = (d.interfaces||[]).filter(i=> i.proto==="wireguard" || i.proto==="openvpn");
+  h += '<div class="card"><h3>'+ICON.shield+' واجهات VPN</h3>';
+  if(!vpnIfs.length) h += '<div class="empty">لا توجد واجهات VPN في قراءة الواجهات الحالية</div>';
+  for(const i of vpnIfs){
+    const ips = [...(i["ipv4-address"]||[]).map(a=> a.address+"/"+a.mask),
+                 ...(i["ipv6-address"]||[]).map(a=> a.address+"/"+a.mask)];
+    h += '<div class="kv"><span class="k"><b>'+esc(i.interface)+'</b> <span class="ltr">('+esc(i.proto)+')</span></span>'+
+      '<span class="v">'+pill(!!i.up,"تعمل","متوقفة")+' <span class="ltr">'+esc(ips.join(" ")||"")+'</span> '+
+      (i.up? '<button class="btn sm" data-act="iface-down" data-name="'+esc(i.interface)+'">إيقاف</button>'
+           : '<button class="btn sm" data-act="iface-up" data-name="'+esc(i.interface)+'">تشغيل</button>')+'</span></div>';
+  }
+  h += '</div>';
+  const ov = S.cfg.openvpn;
+  if(ov===undefined) h += cardWrap("مثيلات OpenVPN", ICON.shield, secLoading());
+  else if(ov){
+    const inst = Object.entries(ov).filter(([n,v])=> v[".type"]==="openvpn");
+    h += cardWrap("مثيلات OpenVPN", ICON.shield, inst.length?
+      inst.map(([n,v])=> '<div class="kv"><span class="k ltr">'+esc(n)+'</span><span class="v">'+pill(v.enabled==="1" || v.enable==="1","مفعّل","موقوف")+'</span></div>').join("")
+      : '<div class="empty">لا توجد مثيلات OpenVPN معرّفة</div>');
+  }
+  return h;
+}
+
+/* ---------------- التخزين وUSB ---------------- */
+function ensureMounts(){
+  if(S.x.mounts !== undefined || S.mountsLoading) return;
+  S.mountsLoading = true;
+  ubusTry("file","read",{path:"/proc/mounts"}).then(r=>{
+    S.x.mounts = (r && r.data)? b64ToStr(r.data) : false;
+    S.mountsLoading = false;
+    if(S.view==="storage") render();
+  });
+}
+function vStorage(d){
+  ensureMounts(); ensureCfg("fstab");
+  let h = '<div class="view-title">التخزين <span class="small">— نقاط التحميل والأقراص</span></div>';
+  const m = S.x.mounts;
+  let inner;
+  if(m===undefined) inner = secLoading();
+  else if(m===false) inner = secNA("تعذّرت قراءة ‎/proc/mounts‎ من الراوتر");
+  else{
+    const lines = m.split("\n").map(l=> l.trim().split(/\s+/)).filter(p=> p.length>=3);
+    const interesting = lines.filter(p=> p[1]==="/overlay" || p[1].indexOf("/mnt")===0 || p[1].indexOf("/media")===0 || /^\/dev\/(sd|mmcblk)/.test(p[0]));
+    inner = interesting.length?
+      '<div class="scroll-x"><table class="tbl"><tr><th>نقطة التحميل</th><th>الجهاز</th><th>النوع</th></tr>'+
+      interesting.map(p=> '<tr><td class="ltr"><b>'+esc(p[1])+'</b></td><td class="ltr">'+esc(p[0])+'</td><td class="ltr">'+esc(p[2])+'</td></tr>').join("")+
+      '</table></div>'
+      : '<div class="empty">لا توجد وحدات تخزين خارجية محمّلة حاليًا (USB) — أي قرص يُوصَل ويُحمَّل سيظهر هنا</div>';
+  }
+  h += cardWrap("نقاط التحميل الحالية", ICON.disk, inner);
+  const fs = S.cfg.fstab;
+  if(fs===undefined) h += cardWrap("إعدادات التحميل (fstab)", ICON.disk, secLoading());
+  else if(fs){
+    const mounts = Object.entries(fs).filter(([n,v])=> v[".type"]==="mount");
+    h += cardWrap("إعدادات التحميل (fstab)", ICON.disk, mounts.length?
+      mounts.map(([n,v])=> '<div class="kv"><span class="k ltr">'+esc(v.target||n)+'</span><span class="v">'+pill(v.enabled!=="0","مفعّل","موقوف")+
+        ' <span class="ltr small">'+esc(v.uuid? "UUID "+v.uuid : (v.device||""))+'</span></span></div>').join("")
+      : '<div class="empty">لا توجد إدخالات تحميل معرّفة في fstab</div>');
+  }
+  return h;
 }
 
 /* =====================================================================
